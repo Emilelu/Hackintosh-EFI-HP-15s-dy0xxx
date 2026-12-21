@@ -24,7 +24,7 @@
 
 
 
-> Back to [main README](../../README.en.md) | Model: HP 15s-dy0xxx / i7-8565U / macOS Tahoe 26.7.2
+> Back to [main README](../../README.en.md) | Model: HP 15s-dy0xxx / i7-8565U / macOS Tahoe 26.7.3
 
 This document records the complete process of bringing up an external HDMI display on this machine's Intel UHD Graphics 620 (native `0x3EA0`, spoofed as `0x3EA5`) under macOS Tahoe. Conclusions first:
 
@@ -43,7 +43,7 @@ This document records the complete process of bringing up an external HDMI displ
 | Model | HP 15s-dy0xxx |
 | CPU | Intel Core i7-8565U (Whiskey Lake, 4C8T) |
 | iGPU | Intel UHD Graphics 620, native `0x3EA0` |
-| macOS | Tahoe 26.7.2 (Darwin 25.6.0 / `25G332`) |
+| macOS | Tahoe 26.7.3 (Darwin 25.6.0 / `25G342`) |
 | Bootloader | OpenCore 1.x (placeholder) |
 | SMBIOS | `MacBookPro15,2` |
 | Internal display | 1920×1080 @ 60Hz |

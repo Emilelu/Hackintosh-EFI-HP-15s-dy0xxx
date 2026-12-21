@@ -2,18 +2,19 @@
 
 # Hackintosh-EFI-HP-15s-dy0xxx
 
-> Model: HP 15s-dy0xxx (HP 15s series) | Intel Core i7-8565U | macOS Tahoe 26.7.2
+> Model: HP 15s-dy0xxx (HP 15s series) | Intel Core i7-8565U | macOS Tahoe 26.7.3
 >
 > OpenCore 1.x (placeholder; actual version per the released EFI's `EFI/OC/OpenCore.efi`) | SMBIOS `MacBookPro15,2`
 
-This repository documents the OpenCore EFI configuration, verification results, and two in-depth fixes for an HP 15s-dy0xxx running macOS Tahoe 26.7.2: **native HDMI output on the Intel UHD 620** and **BLE HID keyboard pairing on the Realtek RTL8821CE**. All conclusions are based on testing on this machine; anything not yet verified is explicitly marked "To be verified".
+This repository documents the OpenCore EFI configuration, verification results, and three in-depth fixes for an HP 15s-dy0xxx running macOS Tahoe 26.7.3: **native HDMI output on the Intel UHD 620**, **BLE HID keyboard pairing on the Realtek RTL8821CE**, and the **IntelBTPatcher 2.6.2 Bluetooth-toggle-hang / bluetoothd restart-loop fix**. All conclusions are based on testing on this machine; anything not yet verified is explicitly marked "To be verified".
 
 ## Documentation
 
 | Document | Contents |
 |:---|:---|
 | [docs/en/HDMI-Fix-Notes.md](./docs/en/HDMI-Fix-Notes.md) | The full HDMI fix, from VBT decoding to `con1 busId=1`, with log evidence and the 4K limitation analysis |
-| [docs/en/Bluetooth-BLE-HID-Fix.md](./docs/en/Bluetooth-BLE-HID-Fix.md) | The `LE_READY_WAIT_FOR_LENGTH` root cause on the RTL8821CE and the `RealtekBTPatcher` event injection implementation |
+| [docs/en/Bluetooth-BLE-HID-Fix.md](./docs/en/Bluetooth-BLE-HID-Fix.md) | The `LE_READY_WAIT_FOR_LENGTH` root cause on the RTL8821CE and the `RealtekBTPatcher` 2.6.2 event injection / toggle-hang fix |
+| [docs/en/Bluetooth-Power-Off-Hang-2026-12-21.md](./docs/en/Bluetooth-Power-Off-Hang-2026-12-21.md) | 2.6.2: evidence and fix for the Bluetooth toggle hang / bluetoothd restart loop (`stackWillStop` missing `LE Connection Complete`) |
 | [docs/en/WiFi-Bluetooth-Coexistence.md](./docs/en/WiFi-Bluetooth-Coexistence.md) | RF coexistence, driver selection, and version pitfalls for the RTL8821CE combo card |
 | [docs/en/Troubleshooting-and-Fixes.md](./docs/en/Troubleshooting-and-Fixes.md) | `disable-agdc` causing a 20-minute boot, the flags `0x0008` black screen, connector byte misalignment, Safari 120Hz, and more |
 | [docs/en/BIOS-Settings.md](./docs/en/BIOS-Settings.md) | Recommended BIOS settings for this model: DVMT, CFG Lock, VT-d, Secure Boot, etc. |
@@ -36,7 +37,7 @@ This repository documents the OpenCore EFI configuration, verification results, 
 | Trackpad | I2C HID (VoodooI2C + VoodooI2CHID) |
 | Keyboard | PS/2 (VoodooPS2Controller) |
 | Internal display | 1920×1080 @ 60Hz, eDP / native LVDS connector |
-| OS | macOS Tahoe 26.7.2 (Darwin 25.6.0, build `25G332`) |
+| OS | macOS Tahoe 26.7.3 (Darwin 25.6.0, build `25G342`) |
 | Bootloader | OpenCore 1.x (placeholder; actual version per the released EFI's `EFI/OC/OpenCore.efi`) |
 | SMBIOS | `MacBookPro15,2` |
 

@@ -13,6 +13,18 @@ This project follows [Semantic Versioning](https://semver.org/); dates use local
 - Add HDMI audio listening test results
 - Verify the actual version numbers of OpenCore and all kexts against the final EFI binaries
 
+## [1.1.0] - 2026-12-21
+
+### Changed
+
+- OS baseline updated to macOS Tahoe 26.7.3 (Darwin 25.6.0, build `25G342`)
+- `EFI/OC/Kexts/IntelBTPatcher.kext` updated to **2.6.2** (RealtekBTPatcher, sha256 `100a7cd5604c4b44b9224305ff4107ec300c5de807443c720af544ffc55c77c1`)
+
+### Fixed
+
+- Occasional Bluetooth connect failures, Bluetooth toggle hangs and needing several toggles: `LeConnectionManager::stackWillStop` misses the `LE Connection Complete` after the `LE Create Connection Cancel` Command Complete -> 5 s timeout -> `Bluetooth error - restarting reason=141` -> bluetoothd restart loop. 2.6.2 appends a synthetic `LE Connection Complete (status 0x02, handle 0)`; new `IBTPCancelComplete` counter.
+- Docs: the Bluetooth BLE HID notes are rewritten for the 26.7.3 / 2.6.2 state (removed the obsolete PHY Update injection, corrected the `-ibtpwrap` gating); added the Bluetooth-toggle-hang note.
+
 ## [1.0.0] - 2026-11-10
 
 ### Added
@@ -29,7 +41,7 @@ This project follows [Semantic Versioning](https://semver.org/); dates use local
 
 ### Verified
 
-- macOS Tahoe 26.7.2 (Darwin 25.6.0, build `25G332`) boots
+- macOS Tahoe 26.7.3 (Darwin 25.6.0, build `25G342`) boots
 - Intel UHD 620 internal display 1920×1080 @ 60Hz
 - HDMI output 2560×1440 @ 120Hz (`con1 busId=1` + force-online / force-modeset group)
 - Wi-Fi WPA3-Personal (AirPortRTW 1.2.0 + RealtekAirPortRTWFix)

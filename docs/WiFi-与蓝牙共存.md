@@ -2,7 +2,7 @@
 
 # Wi-Fi 与蓝牙共存：RTL8821CE 二合一卡的取舍与调优
 
-> 返回 [主 README](../README.md)｜机型：HP 15s-dy0xxx / RTL8821CE / macOS Tahoe 26.7.2
+> 返回 [主 README](../README.md)｜机型：HP 15s-dy0xxx / RTL8821CE / macOS Tahoe 26.7.3
 
 RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走 PCIe，蓝牙走 USB，但两者共享同一套 RF 前端、天线与共存仲裁逻辑。macOS 下 Wi-Fi 由 `AirPortRTW` 驱动，蓝牙由 `RealtekBluetoothFirmware` + `BlueToolFixup` + `RealtekBTPatcher` 驱动；它们是两套独立项目，默认不会像 Realtek 厂商驱动那样协调共存。本文记录本机的共存问题、修复组合与版本禁忌。
 
@@ -124,7 +124,7 @@ ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
 
 ## 8. 已知限制
 
-- 本机的 Wi-Fi / 蓝牙共存修复仅在 **macOS Tahoe 26.7.2 + RTL8821CE（`10EC:C821` / `0BDA:B00A`）** 上验证；其他 Realtek combo 卡（RTL8822CE、RTL8852 等）不保证适用。
+- 本机的 Wi-Fi / 蓝牙共存修复仅在 **macOS Tahoe 26.7.3 + RTL8821CE（`10EC:C821` / `0BDA:B00A`）** 上验证；其他 Realtek combo 卡（RTL8822CE、RTL8852 等）不保证适用。
 - 共存是硬件层面的时分复用，**不可能让 2.4GHz Wi-Fi 与蓝牙同时满速**；本修复的目标是“可用、少断”，不是“零干扰”。
 - 睡眠唤醒后的单侧失效尚未定位到单一根因，可能同时涉及 PCIe 电源管理、USB 电源管理与固件重载顺序；目前只能通过重启 / 重新开关恢复。
 - `RealtekBluetoothFirmware` 与 `BlueToolFixup` 的版本组合敏感；升级任一组件后建议重新跑本文第 6 节的验证。

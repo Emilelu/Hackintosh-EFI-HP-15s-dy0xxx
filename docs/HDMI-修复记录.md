@@ -25,7 +25,7 @@
 
 
 
-> 返回 [主 README](../README.md)｜机型：HP 15s-dy0xxx / i7-8565U / macOS Tahoe 26.7.2
+> 返回 [主 README](../README.md)｜机型：HP 15s-dy0xxx / i7-8565U / macOS Tahoe 26.7.3
 
 本文记录本机 Intel UHD Graphics 620（原生 `0x3EA0`，spoof `0x3EA5`）在 macOS Tahoe 下点亮 HDMI 外接显示器的完整过程。结论先行：
 
@@ -44,7 +44,7 @@
 | 机型 | HP 15s-dy0xxx |
 | CPU | Intel Core i7-8565U（Whiskey Lake，4C8T） |
 | 核显 | Intel UHD Graphics 620，原生 `0x3EA0` |
-| macOS | Tahoe 26.7.2（Darwin 25.6.0 / `25G332`） |
+| macOS | Tahoe 26.7.3（Darwin 25.6.0 / `25G342`） |
 | 引导 | OpenCore 1.x（占位） |
 | SMBIOS | `MacBookPro15,2` |
 | 内屏 | 1920×1080 @ 60Hz |

@@ -2,7 +2,7 @@
 
 # BIOS 设置建议：HP 15s-dy0xxx
 
-> 返回 [主 README](../README.md)｜适用：HP 15s-dy0xxx / i7-8565U / macOS Tahoe 26.7.2
+> 返回 [主 README](../README.md)｜适用：HP 15s-dy0xxx / i7-8565U / macOS Tahoe 26.7.3
 
 本文给出本机型安装与运行 macOS Tahoe 所需的 BIOS 设置基线。HP 15s 系列不同批次、不同 BIOS 版本暴露的选项名称可能不同；**下表以「功能含义」为准，不保证你的 BIOS 中每一项都可见**。
 

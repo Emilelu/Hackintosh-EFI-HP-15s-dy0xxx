@@ -2,18 +2,19 @@
 
 # Hackintosh-EFI-HP-15s-dy0xxx
 
-> 机型：HP 15s-dy0xxx（HP 15s 系列）｜Intel Core i7-8565U｜macOS Tahoe 26.7.2
+> 机型：HP 15s-dy0xxx（HP 15s 系列）｜Intel Core i7-8565U｜macOS Tahoe 26.7.3
 >
 > OpenCore 1.x（占位；实际版本以发布 EFI 的 `EFI/OC/OpenCore.efi` 为准）｜SMBIOS `MacBookPro15,2`
 
-本仓库记录一台 HP 15s-dy0xxx 在 macOS Tahoe 26.7.2 下的 OpenCore EFI 配置、验证结果与两项深度修复：**Intel UHD 620 原生 HDMI 输出**与 **Realtek RTL8821CE 的 BLE HID 键盘配对**。所有结论均来自本机实测；尚未验证的内容会明确标注「待验证」。
+本仓库记录一台 HP 15s-dy0xxx 在 macOS Tahoe 26.7.3 下的 OpenCore EFI 配置、验证结果与三项深度修复：**Intel UHD 620 原生 HDMI 输出**、**Realtek RTL8821CE 的 BLE HID 键盘配对**，以及 **IntelBTPatcher 2.6.2 的蓝牙开关卡住 / bluetoothd 重启循环修复**。所有结论均来自本机实测；尚未验证的内容会明确标注「待验证」。
 
 ## 文档导航
 
 | 文档 | 内容 |
 |:---|:---|
 | [docs/HDMI-修复记录.md](./docs/HDMI-修复记录.md) | 从 VBT 解析到 `con1 busId=1` 的完整 HDMI 修复过程、日志证据与 4K 限制分析 |
-| [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md) | RTL8821CE 的 `LE_READY_WAIT_FOR_LENGTH` 根因与 `RealtekBTPatcher` 事件注入实现 |
+| [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md) | RTL8821CE 的 `LE_READY_WAIT_FOR_LENGTH` 根因、`RealtekBTPatcher` 2.6.2 事件注入与蓝牙开关卡住修复 |
+| [docs/蓝牙-开关卡住-2026-12-21.md](./docs/蓝牙-开关卡住-2026-12-21.md) | 2.6.2：蓝牙开关卡住 / bluetoothd 重启循环的日志证据与修复（`stackWillStop` 缺 `LE Connection Complete`） |
 | [docs/WiFi-与蓝牙共存.md](./docs/WiFi-与蓝牙共存.md) | RTL8821CE 二合一卡的 RF 共存、驱动选型与版本禁忌 |
 | [docs/疑难问题与修复记录.md](./docs/疑难问题与修复记录.md) | `disable-agdc` 20 分钟开机、flags `0x0008` 黑屏、connector 字节错位、Safari 120Hz 等 |
 | [docs/BIOS-设置.md](./docs/BIOS-设置.md) | 本机型建议的 BIOS 设置：DVMT、CFG Lock、VT-d、Secure Boot 等 |
@@ -36,7 +37,7 @@
 | 触控板 | I2C HID（VoodooI2C + VoodooI2CHID） |
 | 键盘 | PS/2（VoodooPS2Controller） |
 | 内屏 | 1920×1080 @ 60Hz，eDP / 原生 LVDS 连接器 |
-| 系统 | macOS Tahoe 26.7.2（Darwin 25.6.0，build `25G332`） |
+| 系统 | macOS Tahoe 26.7.3（Darwin 25.6.0，build `25G342`） |
 | 引导 | OpenCore 1.x（占位；实际版本以发布 EFI 的 `EFI/OC/OpenCore.efi` 为准） |
 | SMBIOS | `MacBookPro15,2` |
 

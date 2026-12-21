@@ -13,6 +13,18 @@
 - 补充 HDMI 音频实听结果
 - 根据最终 EFI 二进制核对 OpenCore 与所有 kext 的实际版本号
 
+## [1.1.0] - 2026-12-21
+
+### Changed
+
+- 系统基线更新为 macOS Tahoe 26.7.3（Darwin 25.6.0，build `25G342`）
+- `EFI/OC/Kexts/IntelBTPatcher.kext` 更新为 **2.6.2**（RealtekBTPatcher，sha256 `100a7cd5604c4b44b9224305ff4107ec300c5de807443c720af544ffc55c77c1`）
+
+### Fixed
+
+- 偶发蓝牙连不上、蓝牙开关卡住、要反复开关几次才恢复：`LeConnectionManager::stackWillStop` 在 `LE Create Connection Cancel` 的 Command Complete 后缺 `LE Connection Complete` → 5 s 超时 → `Bluetooth error - restarting reason=141` → bluetoothd 重启循环。2.6.2 在 Cancel Command Complete 后追加合成 `LE Connection Complete (status 0x02, handle 0)`；新增 `IBTPCancelComplete` 计数。
+- 文档：蓝牙 BLE HID 记录按 26.7.3 / 2.6.2 现状重写（删除已废除的 PHY Update 注入、修正 `-ibtpwrap` 门控描述）；新增《蓝牙-开关卡住-2026-12-21》记录。
+
 ## [1.0.0] - 2026-11-10
 
 ### Added
@@ -29,7 +41,7 @@
 
 ### Verified
 
-- macOS Tahoe 26.7.2（Darwin 25.6.0，build `25G332`）可启动
+- macOS Tahoe 26.7.3（Darwin 25.6.0，build `25G342`）可启动
 - Intel UHD 620 内屏 1920×1080 @ 60Hz
 - HDMI 外接 2560×1440 @ 120Hz（`con1 busId=1` + force-online / force-modeset 组）
 - Wi-Fi WPA3-Personal（AirPortRTW 1.2.0 + RealtekAirPortRTWFix）

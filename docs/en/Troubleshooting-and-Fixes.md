@@ -2,7 +2,7 @@
 
 # Troubleshooting and Fix Notes
 
-> Back to [main README](../../README.en.md) | Model: HP 15s-dy0xxx / i7-8565U / UHD 620 / macOS Tahoe 26.7.2
+> Back to [main README](../../README.en.md) | Model: HP 15s-dy0xxx / i7-8565U / UHD 620 / macOS Tahoe 26.7.3
 
 This document collects the problems most easily misdiagnosed or repeatedly encountered during Hackintosh debugging on this machine. Each entry is recorded as "Symptom → Root cause → Action → Verification", with reproducible criteria wherever possible. Some root causes come from reverse engineering and source comparison of WhateverGreen / AppleIntelFramebuffer / WebKit; links are provided in the text.
 

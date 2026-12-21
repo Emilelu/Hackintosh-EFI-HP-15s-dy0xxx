@@ -2,7 +2,7 @@
 
 # Wi-Fi and Bluetooth Coexistence: Trade-offs and Tuning for the RTL8821CE Combo Card
 
-> Back to [main README](../../README.en.md) | Model: HP 15s-dy0xxx / RTL8821CE / macOS Tahoe 26.7.2
+> Back to [main README](../../README.en.md) | Model: HP 15s-dy0xxx / RTL8821CE / macOS Tahoe 26.7.3
 
 The RTL8821CE is a **Wi-Fi + Bluetooth combo** chip: Wi-Fi runs over PCIe and Bluetooth over USB, but both share the same RF front end, antennas, and coexistence arbitration logic. Under macOS, Wi-Fi is driven by `AirPortRTW`, while Bluetooth is driven by `RealtekBluetoothFirmware` + `BlueToolFixup` + `RealtekBTPatcher`; these are two independent projects and do not coordinate coexistence by default the way Realtek's vendor driver does. This document records the coexistence issues, fix combination, and version pitfalls on this machine.
 
@@ -121,7 +121,7 @@ ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
 
 ## 8. Known Limitations
 
-- The Wi-Fi / Bluetooth coexistence fix on this machine has only been verified on **macOS Tahoe 26.7.2 + RTL8821CE (`10EC:C821` / `0BDA:B00A`)**; other Realtek combo cards (RTL8822CE, RTL8852, etc.) are not guaranteed to work.
+- The Wi-Fi / Bluetooth coexistence fix on this machine has only been verified on **macOS Tahoe 26.7.3 + RTL8821CE (`10EC:C821` / `0BDA:B00A`)**; other Realtek combo cards (RTL8822CE, RTL8852, etc.) are not guaranteed to work.
 - Coexistence is hardware-level time-division multiplexing; it is **impossible to make 2.4GHz Wi-Fi and Bluetooth both run at full speed simultaneously**. The goal of this fix is "usable, with fewer disconnects", not "zero interference".
 - The one-sided failure after sleep/wake has not been traced to a single root cause; it may involve PCIe power management, USB power management, and firmware reload order simultaneously. Currently it can only be recovered by rebooting or toggling the switch.
 - The version combination of `RealtekBluetoothFirmware` and `BlueToolFixup` is sensitive; after upgrading either component, re-run the verification in section 6 of this document.
