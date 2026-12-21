@@ -61,9 +61,9 @@ This repository documents the OpenCore EFI configuration, verification results, 
 | Internal eDP display | ✅ | 1920×1080 @ 60Hz, native LVDS connector |
 | HDMI output | ✅ | **2560×1440 @ 120Hz**; `con1 busId = 1` is the key |
 | HDMI audio | ⚠️ To be verified by listening | Successful log shows `fEnableAudio=1`, but no independent speaker listening test has been recorded |
-| Wi-Fi | ✅ | WPA3-Personal works; AirPortRTW 1.2.0 + `RealtekAirPortRTWFix` coexistence patch |
-| Bluetooth | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 |
-| BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` + `-ibtpwrap`; pairing verified on this machine |
+| Wi-Fi | ✅ | WPA3-Personal works; AirPortRTW 1.2.1-coex + `RealtekAirPortRTWFix` coexistence patch |
+| Bluetooth | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 + `IntelBTPatcher` 2.6.2 |
+| BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` (2.6.2) + `-ibtpwrap`; pairing verified; see [toggle-hang note](./docs/en/Bluetooth-Power-Off-Hang-2026-12-21.md) |
 | Xbox controller (Classic BR/EDR) | ✅ | No additional patch required |
 | Trackpad / keyboard | ✅ | VoodooI2C / VoodooPS2 |
 | Discrete GPU MX250 | 🚫 Disabled | `SSDT-Disable_GPU_RP05.aml`; no usable driver in macOS |
@@ -178,7 +178,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | Internal audio | `AppleALC.kext` | Version and layout-id to be confirmed |
 | Trackpad | `VoodooI2C.kext`, `VoodooI2CHID.kext` | Versions to be confirmed |
 | Keyboard | `VoodooPS2Controller.kext` | Version to be confirmed |
-| Wi-Fi | `AirPortRTW.kext` | 1.2.0, built with the coexistence patch from [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) |
+| Wi-Fi | `AirPortRTW.kext` | 1.2.1-coex, built with the coexistence patch from [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) |
 | Bluetooth firmware | `RealtekBluetoothFirmware.kext` | 1.0.2 official release binary |
 | Bluetooth compatibility | `BlueToolFixup.kext` | 2.7.3 |
 | BLE HID fix | `RealtekBTPatcher.kext` | [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) |
@@ -197,7 +197,7 @@ For the full VBT extraction, 5-byte header / `child_dev_size=38` parsing, triple
 ### Wi-Fi
 
 - Driver: `AirPortRTW.kext` 1.2.0 (upstream [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW))
-- Coexistence patch: [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix), which preserves AirPortRTW 1.2.0 functionality and fixes Wi-Fi / BT RF coexistence on the RTL8821CE
+- Coexistence patch: [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix), which preserves AirPortRTW 1.2.1-coex functionality and fixes Wi-Fi / BT RF coexistence on the RTL8821CE
 - Verified: **WPA3-Personal connects successfully**
 
 ### Bluetooth
@@ -294,7 +294,7 @@ The HDMI connector mapping, Bluetooth HID event injection, and Wi-Fi coexistence
 ### Wi-Fi
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) — upstream of AirPortRTW, Realtek's native `IO80211` Wi-Fi driver.
-- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — a patched build that preserves AirPortRTW 1.2.0 functionality and restores Realtek BT coexistence.
+- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — a patched build that preserves AirPortRTW 1.2.1-coex functionality and restores Realtek BT coexistence.
 
 ### Safari / WebKit
 

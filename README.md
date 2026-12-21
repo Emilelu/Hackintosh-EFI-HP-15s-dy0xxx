@@ -62,8 +62,8 @@
 | HDMI 外接 | ✅ | **2560×1440 @ 120Hz**；`con1 busId = 1` 是关键 |
 | HDMI 音频 | ⚠️ 待实听验证 | 成功日志出现 `fEnableAudio=1`，但未做独立扬声器实听记录 |
 | Wi-Fi | ✅ | WPA3-Personal 可用；AirPortRTW 1.2.1-coex + `RealtekAirPortRTWFix` 共存补丁 |
-| 蓝牙 | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 |
-| BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext` + `-ibtpwrap`，本机实测配对成功 |
+| 蓝牙 | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 + `IntelBTPatcher` 2.6.2 |
+| BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext`（2.6.2）+ `-ibtpwrap`，本机实测配对成功；蓝牙开关卡住修复见 [记录](./docs/蓝牙-开关卡住-2026-12-21.md) |
 | Xbox 手柄（Classic BR/EDR） | ✅ | 无需额外补丁 |
 | 触控板 / 键盘 | ✅ | VoodooI2C / VoodooPS2 |
 | 独立显卡 MX250 | 🚫 已禁用 | `SSDT-Disable_GPU_RP05.aml`，macOS 无可用驱动 |
