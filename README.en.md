@@ -164,7 +164,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | `igfxfcms=1` | Forces modeset completion; required for HDMI to light up |
 | `igfxfcmsfbs=0x0100` | Applies forced modeset to FB1 only |
 | `-igfxmpc` | Bare flag that raises WhateverGreen's maximum pixel clock limit; **do not write `-igfxmpc=600`** |
-| `-ibtpwrap` | Enables BLE event injection in `RealtekBTPatcher`; without it, hooks are only installed and events counted, with no HCI buffer modification |
+| `-ibtpwrap` | Enables `RealtekBTPatcher` BLE event injection (2.6.2: Data Length / Cancel Complete); without it hooks/counters only (the EDL bit clear is still unconditional) and no events are appended |
 
 > `-igfxmpc` is a switch, not a key-value argument. WhateverGreen does not parse `=600`; internally it raises the limit to **675,000,000Hz** by default. But 675MHz does not mean 4K60 is usable — see [HDMI document section 8](./docs/en/HDMI-Fix-Notes.md#8-why-4k-is-still-unavailable).
 

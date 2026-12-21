@@ -164,7 +164,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | `igfxfcms=1` | 强制完成 modeset，HDMI 点亮必需 |
 | `igfxfcmsfbs=0x0100` | 仅对 FB1 应用强制 modeset |
 | `-igfxmpc` | 裸标志，提高 WhateverGreen 的最大像素时钟限制；**不要写 `-igfxmpc=600`** |
-| `-ibtpwrap` | 启用 `RealtekBTPatcher` 的 BLE 事件注入；不加时只安装 hook、只计数，不修改 HCI buffer |
+| `-ibtpwrap` | 启用 `RealtekBTPatcher` 的 BLE 事件注入（2.6.2：Data Length / Cancel Complete）；不加时只安装 hook、只计数（仍会无条件清 EDL bit），不追加事件 |
 
 > `-igfxmpc` 是开关，不是键值参数。WhateverGreen 不解析 `=600`；其内部默认将上限设为 **675,000,000Hz**。但 675MHz 并不等于 4K60 可用，原因见 [HDMI 文档第 8 节](./docs/HDMI-修复记录.md#8-为什么-4k-仍然不可用)。
 
