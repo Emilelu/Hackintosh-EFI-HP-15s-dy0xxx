@@ -16,6 +16,7 @@
 | [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md) | RTL8821CE 的 `LE_READY_WAIT_FOR_LENGTH` 根因、`RealtekBTPatcher` 2.6.2 事件注入与蓝牙开关卡住修复 |
 | [docs/蓝牙-开关卡住-2026-12-21.md](./docs/蓝牙-开关卡住-2026-12-21.md) | 2.6.2：蓝牙开关卡住 / bluetoothd 重启循环的日志证据与修复（`stackWillStop` 缺 `LE Connection Complete`） |
 | [docs/WiFi-与蓝牙共存.md](./docs/WiFi-与蓝牙共存.md) | RTL8821CE 二合一卡的 RF 共存、驱动选型与版本禁忌 |
+| [docs/WiFi-300M测速与吞吐修复.md](./docs/WiFi-300M测速与吞吐修复.md) | 1.2.1-coex 的 300M 实测数据（最高 154.28Mbps）、1.3.0 live telemetry 与 1.3.1 Beta 1–4 的 TX 吞吐修复 |
 | [docs/疑难问题与修复记录.md](./docs/疑难问题与修复记录.md) | `disable-agdc` 20 分钟开机、flags `0x0008` 黑屏、connector 字节错位、Safari 120Hz 等 |
 | [docs/BIOS-设置.md](./docs/BIOS-设置.md) | 本机型建议的 BIOS 设置：DVMT、CFG Lock、VT-d、Secure Boot 等 |
 | [docs/完整配置清单与已修复项.md](./docs/完整配置清单与已修复项.md) | **全量清单**：蓝牙 NVRAM（14 字节）、开机黑屏/背光修复、9 个 SSDT、Booter/Misc 全部 Quirks、双系统、事故教训、Lilu DEBUG 日志说明 |
@@ -61,7 +62,7 @@
 | 内屏 eDP | ✅ | 1920×1080 @ 60Hz，原生 LVDS 连接器 |
 | HDMI 外接 | ✅ | **2560×1440 @ 120Hz**；`con1 busId = 1` 是关键 |
 | HDMI 音频 | ⚠️ 待实听验证 | 成功日志出现 `fEnableAudio=1`，但未做独立扬声器实听记录 |
-| Wi-Fi | ✅ | WPA3-Personal 可用；AirPortRTW 1.2.1-coex + `RealtekAirPortRTWFix` 共存补丁 |
+| Wi-Fi | ✅ | WPA3-Personal 可用；AirPortRTW 1.3.1-beta.4-coex（1.3.1 Beta 4）+ `RealtekAirPortRTWFix` 共存补丁；300M 复测待重启 |
 | 蓝牙 | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 + `IntelBTPatcher` 2.6.2 |
 | BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext`（2.6.2）+ `-ibtpwrap`，本机实测配对成功；蓝牙开关卡住修复见 [记录](./docs/蓝牙-开关卡住-2026-12-21.md) |
 | Xbox 手柄（Classic BR/EDR） | ✅ | 无需额外补丁 |
@@ -178,7 +179,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | 内置音频 | `AppleALC.kext` | 版本与 layout-id 待核对 |
 | 触控板 | `VoodooI2C.kext`、`VoodooI2CHID.kext` | 版本待核对 |
 | 键盘 | `VoodooPS2Controller.kext` | 版本待核对 |
-| Wi-Fi | `AirPortRTW.kext` | 1.2.1-coex，使用 [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) 的共存补丁构建 |
+| Wi-Fi | `AirPortRTW.kext` | 1.3.1-beta.4-coex，使用 [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) 的共存补丁构建 |
 | 蓝牙固件 | `RealtekBluetoothFirmware.kext` | 1.0.2 官方 release 二进制 |
 | 蓝牙兼容 | `BlueToolFixup.kext` | 2.7.3 |
 | BLE HID 修复 | `RealtekBTPatcher.kext` | [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) |
@@ -196,9 +197,9 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 
 ### Wi-Fi
 
-- 驱动：`AirPortRTW.kext` 1.2.1-coex（上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW)）
-- 共存补丁：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix)，保留 AirPortRTW 1.2.1 功能并修复 RTL8821CE 的 Wi-Fi / BT RF 共存
-- 实测：**WPA3-Personal 可连接**
+- 驱动：`AirPortRTW.kext` 1.3.1-beta.4-coex（上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) `1.0.0-beta` @`40e04c4`，AirPortRTW 1.3.1 Beta 4，2026-12-15）
+- 共存补丁：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix)，在 AirPortRTW 1.3.1 Beta 4 上保留 `rtw88_force_wifi_only()` 禁用的单一源码改动（eFuse btcoex）；同时包含 1.3.0 的 live TX rate/MCS/NSS 与 1.3.1 Beta 1–4 的 TX 吞吐修复
+- 实测：**WPA3-Personal 可连接**；1.2.1-coex 的 300M 宽带实测仅 77–154 Mbps，1.3.1-beta.4-coex 升级后待重启复测（[300M 测速与吞吐修复](./docs/WiFi-300M测速与吞吐修复.md)）
 
 ### 蓝牙
 
@@ -233,20 +234,26 @@ hp-efi-repo/
 │   │   └── BOOTx64.efi
 │   └── OC/
 │       ├── ACPI/
-│       │   └── SSDT-Disable_GPU_RP05.aml
 │       ├── Drivers/
 │       ├── Kexts/
 │       ├── Resources/
-│       ├── Tools/
-│       └── config.plist
+│       ├── OpenCore.efi
+│       ├── config.plist
+│       └── config.plist.KNOWNGOOD-{2560x1440-120Hz,BT-BLEHID-FIXED,HDMI-2560x1440}
 ├── docs/
+│   ├── BIOS-设置.md
 │   ├── HDMI-修复记录.md
-│   ├── 蓝牙-BLE-HID-修复记录.md
+│   ├── WiFi-300M测速与吞吐修复.md
 │   ├── WiFi-与蓝牙共存.md
+│   ├── 完整配置清单与已修复项.md
 │   ├── 疑难问题与修复记录.md
-│   └── BIOS-设置.md
+│   ├── 蓝牙-BLE-HID-修复记录.md
+│   ├── 蓝牙-开关卡住-2026-12-21.md
+│   └── en/  （上述文档的英文对应版）
 ├── README.md
+├── README.en.md
 ├── CHANGELOG.md
+├── CHANGELOG.en.md
 └── LICENSE
 ```
 
@@ -294,7 +301,7 @@ hp-efi-repo/
 ### Wi-Fi
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游，Realtek 原生 `IO80211` Wi-Fi 驱动。
-- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— 保留 AirPortRTW 1.2.1 功能并恢复 Realtek BT 共存的补丁构建。
+- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— AirPortRTW 1.3.1 Beta 4 的 Realtek BT 共存补丁构建（并含 1.3.1 吞吐修复）。
 
 ### Safari / WebKit
 
@@ -310,7 +317,7 @@ hp-efi-repo/
 
 - [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) —— 本机 BLE HID 修复的实现与完整技术说明。
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— Wi-Fi / 蓝牙共存补丁。
-- [Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26) —— BlueToolFixup 的 macOS 26.7 兼容修复（仓库已归档，保留作为参考）。
+- [Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26) —— BlueToolFixup 的 macOS 26.7 兼容修复（已同步上游 BrcmPatchRAM 2.7.3）。
 
 ### 其他基础项目
 

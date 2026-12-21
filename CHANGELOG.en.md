@@ -13,6 +13,18 @@ This project follows [Semantic Versioning](https://semver.org/); dates use local
 - Add HDMI audio listening test results
 - Verify the actual version numbers of OpenCore and all kexts against the final EFI binaries
 
+## [1.2.0] - 2026-12-21
+
+### Changed
+
+- `EFI/OC/Kexts/AirPortRTW.kext` updated to **1.3.1-beta.4-coex**: upstream AirPort-RTW `1.0.0-beta` @`40e04c4` (AirPortRTW 1.3.1 Beta 4, 2026-12-15) + the RealtekAirPortRTWFix Bluetooth coexistence patch (disables `rtw88_force_wifi_only()`, keeps eFuse btcoex). Includes 1.3.0 live firmware TX rate/MCS/NSS reporting, the RTL8821C noise estimate, Private Wi-Fi Address, and 1.3.1 Beta 1–4 TX throughput fixes.
+- Docs: all current-version references changed from 1.2.1-coex to 1.3.1-beta.4-coex; added WiFi-300M speed-test and throughput doc (Chinese + English); fixed the incorrect "repository archived" wording for BlueToolFixup-Fix26; completed the repository-structure file list with the missing docs and config backups.
+- `EFI/OC/Kexts/AirPortRTW.kext` Mach-O sha256: `2fe296459387c7cb66fbdc76fc736fa9215629b1e4aced4c994871751d327ed1` (previous 1.2.1-coex: `7fcf133f…`).
+
+### Notes
+
+- 300M broadband measured only 77–154 Mbps on 1.2.1-coex; 1.3.1-beta.4-coex is installed in the ESP and **needs a re-test after reboot** — do not mark it solved until then.
+
 ## [1.1.0] - 2026-12-21
 
 ### Changed

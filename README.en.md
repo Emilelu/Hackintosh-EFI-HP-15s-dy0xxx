@@ -16,6 +16,7 @@ This repository documents the OpenCore EFI configuration, verification results, 
 | [docs/en/Bluetooth-BLE-HID-Fix.md](./docs/en/Bluetooth-BLE-HID-Fix.md) | The `LE_READY_WAIT_FOR_LENGTH` root cause on the RTL8821CE and the `RealtekBTPatcher` 2.6.2 event injection / toggle-hang fix |
 | [docs/en/Bluetooth-Power-Off-Hang-2026-12-21.md](./docs/en/Bluetooth-Power-Off-Hang-2026-12-21.md) | 2.6.2: evidence and fix for the Bluetooth toggle hang / bluetoothd restart loop (`stackWillStop` missing `LE Connection Complete`) |
 | [docs/en/WiFi-Bluetooth-Coexistence.md](./docs/en/WiFi-Bluetooth-Coexistence.md) | RF coexistence, driver selection, and version pitfalls for the RTL8821CE combo card |
+| [docs/en/WiFi-300M-Speedtest-and-Throughput.md](./docs/en/WiFi-300M-Speedtest-and-Throughput.md) | 1.2.1-coex 300M measurements (max 154.28Mbps), 1.3.0 live telemetry and the 1.3.1 Beta 1–4 TX throughput fixes |
 | [docs/en/Troubleshooting-and-Fixes.md](./docs/en/Troubleshooting-and-Fixes.md) | `disable-agdc` causing a 20-minute boot, the flags `0x0008` black screen, connector byte misalignment, Safari 120Hz, and more |
 | [docs/en/BIOS-Settings.md](./docs/en/BIOS-Settings.md) | Recommended BIOS settings for this model: DVMT, CFG Lock, VT-d, Secure Boot, etc. |
 | [docs/en/Complete-Configuration-and-Fixes.md](./docs/en/Complete-Configuration-and-Fixes.md) | **Complete checklist**: Bluetooth NVRAM (14 bytes), boot black screen / backlight fix, 9 SSDTs, all Booter/Misc quirks, dual boot, incident lessons, Lilu DEBUG logging notes |
@@ -61,7 +62,7 @@ This repository documents the OpenCore EFI configuration, verification results, 
 | Internal eDP display | ✅ | 1920×1080 @ 60Hz, native LVDS connector |
 | HDMI output | ✅ | **2560×1440 @ 120Hz**; `con1 busId = 1` is the key |
 | HDMI audio | ⚠️ To be verified by listening | Successful log shows `fEnableAudio=1`, but no independent speaker listening test has been recorded |
-| Wi-Fi | ✅ | WPA3-Personal works; AirPortRTW 1.2.1-coex + `RealtekAirPortRTWFix` coexistence patch |
+| Wi-Fi | ✅ | WPA3-Personal works; AirPortRTW 1.3.1-beta.4-coex (1.3.1 Beta 4) + `RealtekAirPortRTWFix` coexistence patch; 300M re-test pending reboot |
 | Bluetooth | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 + `IntelBTPatcher` 2.6.2 |
 | BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` (2.6.2) + `-ibtpwrap`; pairing verified; see [toggle-hang note](./docs/en/Bluetooth-Power-Off-Hang-2026-12-21.md) |
 | Xbox controller (Classic BR/EDR) | ✅ | No additional patch required |
@@ -178,7 +179,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | Internal audio | `AppleALC.kext` | Version and layout-id to be confirmed |
 | Trackpad | `VoodooI2C.kext`, `VoodooI2CHID.kext` | Versions to be confirmed |
 | Keyboard | `VoodooPS2Controller.kext` | Version to be confirmed |
-| Wi-Fi | `AirPortRTW.kext` | 1.2.1-coex, built with the coexistence patch from [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) |
+| Wi-Fi | `AirPortRTW.kext` | 1.3.1-beta.4-coex, built with the coexistence patch from [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) |
 | Bluetooth firmware | `RealtekBluetoothFirmware.kext` | 1.0.2 official release binary |
 | Bluetooth compatibility | `BlueToolFixup.kext` | 2.7.3 |
 | BLE HID fix | `RealtekBTPatcher.kext` | [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) |
@@ -196,9 +197,9 @@ For the full VBT extraction, 5-byte header / `child_dev_size=38` parsing, triple
 
 ### Wi-Fi
 
-- Driver: `AirPortRTW.kext` 1.2.0 (upstream [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW))
-- Coexistence patch: [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix), which preserves AirPortRTW 1.2.1-coex functionality and fixes Wi-Fi / BT RF coexistence on the RTL8821CE
-- Verified: **WPA3-Personal connects successfully**
+- Driver: `AirPortRTW.kext` 1.3.1-beta.4-coex (upstream [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) `1.0.0-beta` @`40e04c4`, AirPortRTW 1.3.1 Beta 4, 2026-12-15)
+- Coexistence patch: [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix), a one-source-change fork that disables `rtw88_force_wifi_only()` in AirPortRTW 1.3.1 Beta 4 to keep eFuse btcoex; it also includes the 1.3.0 live TX rate/MCS/NSS reporting and the 1.3.1 Beta 1–4 TX throughput fixes
+- Verified: **WPA3-Personal connects successfully**; the 1.2.1-coex 300M broadband test reached only 77–154 Mbps; a re-test after the 1.3.1-beta.4-coex upgrade is pending a reboot ([300M speed test and throughput fix](./docs/en/WiFi-300M-Speedtest-and-Throughput.md))
 
 ### Bluetooth
 
@@ -233,20 +234,26 @@ hp-efi-repo/
 │   │   └── BOOTx64.efi
 │   └── OC/
 │       ├── ACPI/
-│       │   └── SSDT-Disable_GPU_RP05.aml
 │       ├── Drivers/
 │       ├── Kexts/
 │       ├── Resources/
-│       ├── Tools/
-│       └── config.plist
+│       ├── OpenCore.efi
+│       ├── config.plist
+│       └── config.plist.KNOWNGOOD-{2560x1440-120Hz,BT-BLEHID-FIXED,HDMI-2560x1440}
 ├── docs/
+│   ├── BIOS-设置.md
 │   ├── HDMI-修复记录.md
-│   ├── 蓝牙-BLE-HID-修复记录.md
+│   ├── WiFi-300M测速与吞吐修复.md
 │   ├── WiFi-与蓝牙共存.md
+│   ├── 完整配置清单与已修复项.md
 │   ├── 疑难问题与修复记录.md
-│   └── BIOS-设置.md
+│   ├── 蓝牙-BLE-HID-修复记录.md
+│   ├── 蓝牙-开关卡住-2026-12-21.md
+│   └── en/  (English versions of the above)
 ├── README.md
+├── README.en.md
 ├── CHANGELOG.md
+├── CHANGELOG.en.md
 └── LICENSE
 ```
 
@@ -294,7 +301,7 @@ The HDMI connector mapping, Bluetooth HID event injection, and Wi-Fi coexistence
 ### Wi-Fi
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) — upstream of AirPortRTW, Realtek's native `IO80211` Wi-Fi driver.
-- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — a patched build that preserves AirPortRTW 1.2.1-coex functionality and restores Realtek BT coexistence.
+- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — an AirPortRTW 1.3.1 Beta 4 build with the Realtek BT coexistence patch (and the 1.3.1 throughput fixes).
 
 ### Safari / WebKit
 
@@ -310,7 +317,7 @@ The HDMI connector mapping, Bluetooth HID event injection, and Wi-Fi coexistence
 
 - [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) — implementation and full technical write-up of this machine's BLE HID fix.
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — Wi-Fi / Bluetooth coexistence patch.
-- [Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26) — macOS 26.7 compatibility fix for BlueToolFixup (repository archived, retained for reference).
+- [Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26) — macOS 26.7 compatibility fix for BlueToolFixup (synced to upstream BrcmPatchRAM 2.7.3).
 
 ### Other Foundational Projects
 

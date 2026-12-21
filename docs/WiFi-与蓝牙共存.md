@@ -10,7 +10,7 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 | 功能 | 总线 | 硬件 ID | 驱动 / 组件 |
 |:---|:---|:---|:---|
-| Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.2.1-coex + `RealtekAirPortRTWFix` |
+| Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1-beta.4-coex + `RealtekAirPortRTWFix` |
 | 蓝牙 | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.2（官方 release）+ `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
 | RF / 天线 | — | 2.4GHz / 5GHz 共用 | 硬件共存仲裁，驱动侧不可完全隔离 |
 
@@ -37,11 +37,11 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 ## 4. 修复组合
 
-### 4.1 Wi-Fi：AirPortRTW 1.2.1-coex + RealtekAirPortRTWFix
+### 4.1 Wi-Fi：AirPortRTW 1.3.1-beta.4-coex + RealtekAirPortRTWFix
 
-- **`AirPortRTW.kext` 1.2.1-coex**：上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) 1.2.1，提供 RTL8821CE 的 macOS 原生 `IO80211` Wi-Fi 接口。1.2.1 新增 **PCI TX 串行化**：数据帧、扫描空帧与管理帧不再抢同一个发送 slot，修复「大文件下载卡死、但系统仍显示 Wi-Fi 已连接」。
-- **`RealtekAirPortRTWFix`**：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix)，在保留上游 1.2.1 功能的基础上修复 RTL8821CE 的 Wi-Fi / BT 射频共存问题（唯一改动是禁用 `rtw88_force_wifi_only()`）。实际使用时按该仓库的说明，把修复合并进 `AirPortRTW.kext` 构建或作为对应补丁加载，**不要同时保留两个来源不明的 `AirPortRTW` 副本**。
-- 本机验证：**WPA3-Personal 可正常连接**，Wi-Fi 繁忙时蓝牙音频 / BLE 的断连频率明显下降。
+- **`AirPortRTW.kext` 1.3.1-beta.4-coex**：基于上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) 的 `1.0.0-beta` @`40e04c4`（AirPortRTW 1.3.1 Beta 4，2026-12-15），提供 RTL8821CE 的 macOS 原生 `IO80211` Wi-Fi 接口。1.3.0 起 TX rate/MCS/NSS 使用 live firmware 数据并增加 RTL8821C 噪声估计、Private Wi-Fi Address 与开放网络修复；1.3.1 Beta 1–4 含 QoS HT Control、AWDL hop 默认门控、full-ring TX retry、TX wakeup recovery、DMA bounce buffer 与 RX latency/DMA bounds 等吞吐修复（也包含 1.2.1 的 PCI TX 串行化）。
+- **`RealtekAirPortRTWFix`**：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix)，在 AirPortRTW 1.3.1 Beta 4 上保留唯一源码改动：`AirPortRTW::start()` 的 `rtw88_force_wifi_only()` 被注释，eFuse btcoex 设置不被清零，修复 RTL8821CE 的 Wi-Fi / BT 射频共存（上游 1.3.x 已在 `RTW88PCIDevice::start()` 保留该设置）。实际使用时按该仓库的说明用其构建，**不要同时保留两个来源不明的 `AirPortRTW` 副本**。
+- 本机验证：**WPA3-Personal 可正常连接**，Wi-Fi 繁忙时蓝牙音频 / BLE 的断连频率明显下降。1.2.1-coex 的 300M 宽带实测只有 77–154 Mbps（平均 108.79，最高 154.28）；升级 1.3.1-beta.4-coex 后的复测待重启（见 [300M 测速与吞吐修复](./WiFi-300M测速与吞吐修复.md)）。
 
 ### 4.2 蓝牙：官方 release 二进制是硬性要求
 
@@ -59,7 +59,7 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 - 两者都试图匹配 Realtek 的同一 PCI 设备（`10EC:C821`）；同时加载会出现重复匹配、抢占 `IOService`、随机哪个驱动先绑定，表现为 Wi-Fi 时好时坏、开机卡住、甚至 kernel panic。
 - `AirPort_RTW88` 面向 RTW88 系列（如 RTL8822CE 等），其设备 ID 表与 RTL8821CE 的 `AirPortRTW` 路径不同；混用没有收益。
-- 只保留 `AirPortRTW.kext` 1.2.1-coex（含 `RealtekAirPortRTWFix` 修复）这一套。
+- 只保留 `AirPortRTW.kext` 1.3.1-beta.4-coex（含 `RealtekAirPortRTWFix` 修复）这一套。
 
 ## 5. 推荐加载顺序
 
@@ -67,7 +67,7 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 ```text
 Lilu.kext
-AirPortRTW.kext                 (1.2.1-coex + RealtekAirPortRTWFix 构建)
+AirPortRTW.kext                 (1.3.1-beta.4-coex + RealtekAirPortRTWFix 构建)
 RealtekBluetoothFirmware.kext   (1.0.2 官方 release)
 BlueToolFixup.kext              (2.7.3)
 RealtekBTPatcher.kext
@@ -83,7 +83,7 @@ RealtekBTPatcher.kext
 # 查看 Wi-Fi 接口与当前连接
 system_profiler SPAirPortDataType
 
-# 确认驱动版本为 1.2.1-coex
+# 确认驱动版本为 1.3.1-beta.4-coex
 ioreg -lw0 -c AirPortRTW | grep DriverBuild
 
 # 查看 PCI 设备是否正确绑定
@@ -131,7 +131,7 @@ ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
 
 ## 9. 参考资料
 
-- [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游（1.2.1）。
+- [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游（1.3.1 Beta 4）。
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— Wi-Fi / 蓝牙共存修复。
 - [thegwchr/RealtekBluetoothFirmware](https://github.com/thegwchr/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器（本机使用 1.0.2 官方 release）。
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) —— BlueToolFixup 上游。

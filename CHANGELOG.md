@@ -13,6 +13,18 @@
 - 补充 HDMI 音频实听结果
 - 根据最终 EFI 二进制核对 OpenCore 与所有 kext 的实际版本号
 
+## [1.2.0] - 2026-12-21
+
+### Changed
+
+- `EFI/OC/Kexts/AirPortRTW.kext` 更新为 **1.3.1-beta.4-coex**：上游 AirPort-RTW `1.0.0-beta` @`40e04c4`（AirPortRTW 1.3.1 Beta 4，2026-12-15）+ RealtekAirPortRTWFix 的蓝牙共存补丁（禁用 `rtw88_force_wifi_only()`，保留 eFuse btcoex）。包含 1.3.0 的 live firmware TX rate/MCS/NSS 上报、RTL8821C 噪声估计、Private Wi-Fi Address，以及 1.3.1 Beta 1–4 的 TX 吞吐修复。
+- 文档：所有当前版本引用由 1.2.1-coex 改为 1.3.1-beta.4-coex；新增《WiFi-300M测速与吞吐修复.md》及英文版；修正 README 中 BlueToolFixup-Fix26 “已归档”的错误说法，补齐仓库结构里漏列的文档与 config 备份。
+- `EFI/OC/Kexts/AirPortRTW.kext` 的 Mach-O sha256：`2fe296459387c7cb66fbdc76fc736fa9215629b1e4aced4c994871751d327ed1`（旧 1.2.1-coex 为 `7fcf133f…`）。
+
+### Notes
+
+- 300M 宽带在 1.2.1-coex 上实测仅 77–154 Mbps；1.3.1-beta.4-coex 已装入 ESP，**重启后复测**，未复测前不记为已解决。
+
 ## [1.1.0] - 2026-12-21
 
 ### Changed

@@ -213,7 +213,7 @@ reboot
 
 | Item | Notes |
 |---|---|
-| `AirPortRTW 1.2.1-coex` | Supports **WPA3-Personal**; 1.2.1 adds PCI TX serialization |
+| `AirPortRTW 1.3.1-beta.4-coex` | Supports **WPA3-Personal**; upstream 1.3.1 Beta 4 includes 1.3.0 live TX rate/MCS/NSS reporting, 1.3.1 Beta 1–4 TX throughput fixes, and 1.2.1 PCI TX serialization |
 | `RealtekAirPortRTWFix` | Restores the coexistence handshake with Bluetooth |
 | Driver conflict | **Must not load** `AirPort_RTW88.kext` and `AirPortRTW.kext` at the same time |
 | Bluetooth firmware | `RealtekBluetoothFirmware` **must use the official release binary**; a self-compiled build completely breaks Bluetooth RX (zero advertising, 0 results for classic inquiries) |
