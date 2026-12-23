@@ -13,6 +13,16 @@
 - 补充 HDMI 音频实听结果
 - 根据最终 EFI 二进制核对 OpenCore 与所有 kext 的实际版本号
 
+## [1.3.0] - 2026-12-23
+
+### Changed
+
+- 全量核对三方 kext 上游后更新：`AirPortRTW.kext` → 1.3.1 官方 release（已含 PR #9 共存修复与 Beta 5 TX 修复）；`WhateverGreen.kext` → 1.7.2（上游 master `17a7874` Release 构建）；`SimpleHDA.kext` → 1.0.4；`PC711ProbeForce.kext` → 1.8.2；`RealtekRTL8111.kext` → 3.0.0。
+- `RealtekBluetoothFirmware.kext` → 1.0.0 官方 release（`Nguyen12345tt/RealtekBluetoothFirmware`）；`PC611Probe.kext` / `PC611ProbeLegacy.kext` → 1.2.9。
+- **迁移 BTPatcher**：移除 `IntelBTPatcher.kext` 2.6.2（旧 `Emilelu/RealtekBTPatcher` fork），改用上游 `RealtekBluetoothFirmware` 自带的 `RealtekBTPatcher.kext` 1.0.0（用户 PR #1 分支构建，含 RTL8821CE Tahoe BLE HID / cancel-complete 修复）。`config.plist` 的 `Kernel → Add` 与 ESP 已同步；boot-args 改为 `-rtbtlefix -rtbtcompatdbg`（移除 `-ibtpwrap -ibtcompatdbg`）。
+- 蓝牙 kext 加载顺序改为 `Lilu → RealtekBluetoothFirmware → BlueToolFixup → RealtekBTPatcher`；仓库 config 补上实际在用的 `PC611Probe*.kext` 项，并修正 boot-args 的 `-igfxmpc=600` 说明（Lilu 忽略数值，实际用 WEG 默认 675 MHz）。
+- 文档：新增《Kext上游更新-2026-12-23.md》及英文版；修正 README、WiFi 文档、完整配置清单的版本/参数；旧 BTPatcher 调查文档顶部标注“历史记录”。未重启，所有新 kext 的实际加载仍待验证。
+
 ## [1.2.0] - 2026-12-21
 
 ### Changed

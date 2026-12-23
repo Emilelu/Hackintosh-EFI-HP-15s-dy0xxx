@@ -65,7 +65,7 @@ boot-args += -igfxblr
 | `device-id` | `A53E0000` (0x3EA5) | Lets the Apple driver match the UHD 620 |
 | `framebuffer-con0-alldata` | Complete 36-byte table | **Prefer the complete table** to avoid `conX-type/busid/flags` scattered properties being affected by WEG's override order |
 | `enable-hdmi-dividers-fix` | `01000000` | HDMI dividers |
-| `-igfxmpc` | **Bare flag**, no value | The value in `-igfxmpc=600` is not parsed; WEG only does `checkKernelArgument("-igfxmpc")` and is internally fixed at 675MHz |
+| `-igfxmpc` | Bare flag; a value is ignored | The value in `-igfxmpc=600` is not parsed; WEG only does `checkKernelArgument("-igfxmpc")` and is internally fixed at 675MHz |
 | `-igfxhdmidivs` | boot-arg | Same as `enable-hdmi-dividers-fix` |
 
 ### Items Never to Use
@@ -183,8 +183,7 @@ Use `cat <file> | wc -c` to determine the size.
 
 **Correct approach**:
 - To see Lilu/WEG debug logs: **Lilu DEBUG build + plugin DEBUG build + `-liludbg` (or `-liludbgall`)**
-- Or (adopted by this project): **publish state as IORegistry properties**, independent of build type and log buffer,
-  read with `ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'`
+- Or: **publish state as IORegistry properties**, independent of build type and log buffer. Since 2026-12-23 the current `RealtekBTPatcher` 1.0.0 publishes `IdlePolicyMs`, readable with `ioreg -l -w0 -c RealtekBTPatcher | grep IdlePolicyMs`; the old IntelBTPatcher `IBTP*` counters no longer apply (history: [Bluetooth BLE HID fix notes](./Bluetooth-BLE-HID-Fix.md)).
 
 ### F6. WEG DEBUG's `-igfxi2cdbg` Must Not Be Used with `disable-agdc`
 
@@ -213,7 +212,7 @@ reboot
 
 | Item | Notes |
 |---|---|
-| `AirPortRTW 1.3.1-beta.4-coex` | Supports **WPA3-Personal**; upstream 1.3.1 Beta 4 includes 1.3.0 live TX rate/MCS/NSS reporting, 1.3.1 Beta 1–4 TX throughput fixes, and 1.2.1 PCI TX serialization |
+| `AirPortRTW 1.3.1` | Supports **WPA3-Personal**; the official 1.3.1 release includes 1.3.0 live TX rate/MCS/NSS reporting, 1.3.1 Beta 1–5 TX throughput fixes, the merged PR #9 Bluetooth coexistence fix, and 1.2.1 PCI TX serialization |
 | `RealtekAirPortRTWFix` | Restores the coexistence handshake with Bluetooth |
 | Driver conflict | **Must not load** `AirPort_RTW88.kext` and `AirPortRTW.kext` at the same time |
 | Bluetooth firmware | `RealtekBluetoothFirmware` **must use the official release binary**; a self-compiled build completely breaks Bluetooth RX (zero advertising, 0 results for classic inquiries) |

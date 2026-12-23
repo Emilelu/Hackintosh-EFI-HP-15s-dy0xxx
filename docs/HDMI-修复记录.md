@@ -431,7 +431,7 @@ log show --last 5m --style compact | grep -E 'Getonline_info|getDisplayStatus|fI
 ### 不要做的事
 
 1. **不要给 HDMI 连接器加 `CNConnectorAlwaysConnected (flags 0x0008)`**。该标志专用于内屏/LVDS；external 连接器加上后，port-number 计算会与内屏冲突，直接黑屏。`con0` 的 `flags=0x0098` 含这个位，是内屏专用，不要复制到 con1。
-2. **不要写 `-igfxmpc=600`**。WhateverGreen 只检查 `-igfxmpc` 是否存在，不解析等号后的值。需要改变上限时，只能用 WEG 支持的属性/代码路径，且 675MHz 也不等于 4K60。
+2. 可以写 `-igfxmpc=600`，但 600 会被忽略（等同裸标志）。WhateverGreen 只检查 `-igfxmpc` 是否存在，不解析等号后的值。需要改变上限时，只能用 WEG 支持的属性/代码路径，且 675MHz 也不等于 4K60。
 3. **不要做 busId 盲扫**。先解 VBT，确认 `ddc_pin` 与 DDI 映射，再定 `busId`。盲试 0–6 可能把内屏顶掉或破坏音频路径。
 4. **不要复制他人的 EDID**。EDID 含厂商、型号、序列号与 DTD；错误 EDID 会让 macOS 选择错误模式。
 5. **不要同时混用 `framebuffer-con0-alldata` 与 `framebuffer-con1-*`**。同一连接器被两套键重复覆盖时，最终值取决于 WEG 处理顺序，极难排查。

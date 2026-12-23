@@ -1,3 +1,5 @@
+> ⚠️ **Historical note (2026-12-21)**: this records the old IntelBTPatcher 2.6.1 → 2.6.2 investigation and logs. On 2026-12-23 the machine moved to upstream `RealtekBTPatcher.kext` 1.0.0 (`-rtbtlefix`). For the current state see [Kext upstream update (2026-12-23)](./Kext-Upstream-Update-2026-12-23.md).
+
 # Bluetooth toggle hang / restart loop — missing LE Connection Complete in stackWillStop (2026-12-21)
 
 Environment: HP 15s-dy0xxx / i7-8565U / RTL8821CE `0BDA:B00A` (firmware v61592 c30136) /

@@ -193,8 +193,8 @@ For any "boot hang / black screen / garbled screen" problem, the first step is t
 macOS 26 (Tahoe) imposes stricter limits on third-party kext log output; Lilu plugins' `IOLog` / `SYSLOG` often fail to appear in `log show`. Prefer **IORegistry properties** as the observation surface:
 
 ```bash
-# Example: RealtekBTPatcher injection counters
-ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
+# Example: RealtekBTPatcher IORegistry property (upstream 1.0.0 publishes IdlePolicyMs)
+ioreg -l -w0 -c RealtekBTPatcher | grep IdlePolicyMs
 
 # Example: framebuffer probe options
 ioreg -lw0 | grep -i IOFBProbeOptions
@@ -240,7 +240,7 @@ When a bad `config.plist` change prevents the system from booting:
 | Trap | Reality | Correct approach |
 |:---|:---|:---|
 | `igfxonln` / `force-online` can fix EDID | It only changes the online state of `getDisplayStatus`, not the EDID contents | For EDID issues use `AAPL01,override-no-connect` (128 bytes) |
-| `-igfxmpc=600` can raise the pixel clock | WEG only recognizes the bare flag `-igfxmpc` and does not parse `=600`; internally fixed at 675MHz | Write `-igfxmpc` without a value |
+| `-igfxmpc=600` can raise the pixel clock | WEG only recognizes the bare flag `-igfxmpc` and does not parse `=600`; internally fixed at 675MHz | Write `-igfxmpc` or `-igfxmpc=600` (the value is ignored) |
 | `AAPL0X,override-no-connect` can write 256 bytes | Only **128 bytes** supported; 256-byte / DisplayID extensions are not read | Inject only the first 128 bytes; trim extension blocks if necessary |
 | `enable-hdmi20` / `-cdfon` can enable HDMI 2.0 on newer systems | macOS 11+ no longer implements this path | Do not pin 4K60 hopes on this argument; this machine has no LSPCON and 4K60 is not feasible |
 | `STATUS 4803` definitely indicates a Bluetooth failure | `STATUS 4803` / `isPairing=0` also appear in successful pairing logs | Rely on `ready-state` and `smpPairingCompleted status` |

@@ -6,17 +6,18 @@
 >
 > OpenCore 1.x（占位；实际版本以发布 EFI 的 `EFI/OC/OpenCore.efi` 为准）｜SMBIOS `MacBookPro15,2`
 
-本仓库记录一台 HP 15s-dy0xxx 在 macOS Tahoe 26.7.3 下的 OpenCore EFI 配置、验证结果与三项深度修复：**Intel UHD 620 原生 HDMI 输出**、**Realtek RTL8821CE 的 BLE HID 键盘配对**，以及 **IntelBTPatcher 2.6.2 的蓝牙开关卡住 / bluetoothd 重启循环修复**。所有结论均来自本机实测；尚未验证的内容会明确标注「待验证」。
+本仓库记录一台 HP 15s-dy0xxx 在 macOS Tahoe 26.7.3 下的 OpenCore EFI 配置、验证结果与主要修复：**Intel UHD 620 原生 HDMI 输出**、**Realtek RTL8821CE 的 BLE HID 键盘配对**、**上游 RealtekBTPatcher 1.0.0 的蓝牙开关卡住 / bluetoothd 重启循环修复**，以及全部 kext 的上游版本核对。所有结论均来自本机实测；尚未验证的内容会明确标注「待验证」。
 
 ## 文档导航
 
 | 文档 | 内容 |
 |:---|:---|
 | [docs/HDMI-修复记录.md](./docs/HDMI-修复记录.md) | 从 VBT 解析到 `con1 busId=1` 的完整 HDMI 修复过程、日志证据与 4K 限制分析 |
-| [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md) | RTL8821CE 的 `LE_READY_WAIT_FOR_LENGTH` 根因、`RealtekBTPatcher` 2.6.2 事件注入与蓝牙开关卡住修复 |
-| [docs/蓝牙-开关卡住-2026-12-21.md](./docs/蓝牙-开关卡住-2026-12-21.md) | 2.6.2：蓝牙开关卡住 / bluetoothd 重启循环的日志证据与修复（`stackWillStop` 缺 `LE Connection Complete`） |
+| [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md) | RTL8821CE 的 `LE_READY_WAIT_FOR_LENGTH` 根因；原 `IntelBTPatcher` 2.6.2 事件注入记录（历史稿） |
+| [docs/蓝牙-开关卡住-2026-12-21.md](./docs/蓝牙-开关卡住-2026-12-21.md) | 2026-12-21 原始调查：旧 IntelBTPatcher 2.6.2 的蓝牙开关卡住 / bluetoothd 重启循环日志（历史稿） |
+| [docs/Kext上游更新-2026-12-23.md](./docs/Kext上游更新-2026-12-23.md) | **当前状态**：全部 kext 对照上游与本次更新；IntelBTPatcher→RealtekBTPatcher 1.0.0 迁移、boot-args 与验证清单 |
 | [docs/WiFi-与蓝牙共存.md](./docs/WiFi-与蓝牙共存.md) | RTL8821CE 二合一卡的 RF 共存、驱动选型与版本禁忌 |
-| [docs/WiFi-300M测速与吞吐修复.md](./docs/WiFi-300M测速与吞吐修复.md) | 1.2.1-coex 的 300M 实测数据（最高 154.28Mbps）、1.3.0 live telemetry 与 1.3.1 Beta 1–4 的 TX 吞吐修复 |
+| [docs/WiFi-300M测速与吞吐修复.md](./docs/WiFi-300M测速与吞吐修复.md) | 1.2.1-coex 的 300M 实测数据（最高 154.28Mbps）；正式版 1.3.1（含 Beta 1–5 与 PR #9），待重启复测 |
 | [docs/疑难问题与修复记录.md](./docs/疑难问题与修复记录.md) | `disable-agdc` 20 分钟开机、flags `0x0008` 黑屏、connector 字节错位、Safari 120Hz 等 |
 | [docs/BIOS-设置.md](./docs/BIOS-设置.md) | 本机型建议的 BIOS 设置：DVMT、CFG Lock、VT-d、Secure Boot 等 |
 | [docs/完整配置清单与已修复项.md](./docs/完整配置清单与已修复项.md) | **全量清单**：蓝牙 NVRAM（14 字节）、开机黑屏/背光修复、9 个 SSDT、Booter/Misc 全部 Quirks、双系统、事故教训、Lilu DEBUG 日志说明 |
@@ -62,9 +63,9 @@
 | 内屏 eDP | ✅ | 1920×1080 @ 60Hz，原生 LVDS 连接器 |
 | HDMI 外接 | ✅ | **2560×1440 @ 120Hz**；`con1 busId = 1` 是关键 |
 | HDMI 音频 | ⚠️ 待实听验证 | 成功日志出现 `fEnableAudio=1`，但未做独立扬声器实听记录 |
-| Wi-Fi | ✅ | WPA3-Personal 可用；AirPortRTW 1.3.1-beta.4-coex（1.3.1 Beta 4）+ `RealtekAirPortRTWFix` 共存补丁；300M 复测待重启 |
-| 蓝牙 | ✅ | `RealtekBluetoothFirmware` 1.0.2 + `BlueToolFixup` 2.7.3 + `IntelBTPatcher` 2.6.2 |
-| BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext`（2.6.2）+ `-ibtpwrap`，本机实测配对成功；蓝牙开关卡住修复见 [记录](./docs/蓝牙-开关卡住-2026-12-21.md) |
+| Wi-Fi | ✅ | WPA3-Personal 可用；`AirPortRTW` **1.3.1 正式版**（已含蓝牙共存 PR #9）；300M 复测待重启 |
+| 蓝牙 | ✅ | `RealtekBluetoothFirmware` **1.0.0**（官方 release）+ `BlueToolFixup` 2.7.3 + `RealtekBTPatcher` **1.0.0**（上游 PR #1 分支构建） |
+| BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext`（1.0.0，上游 repo 自带 BTPatcher + PR #1）+ `-rtbtlefix`；配对验证沿用 2.6.2 的等价修复，新构建待重启实测 |
 | Xbox 手柄（Classic BR/EDR） | ✅ | 无需额外补丁 |
 | 触控板 / 键盘 | ✅ | VoodooI2C / VoodooPS2 |
 | 独立显卡 MX250 | 🚫 已禁用 | `SSDT-Disable_GPU_RP05.aml`，macOS 无可用驱动 |
@@ -149,7 +150,7 @@ AAAIAAIAAACYAAAAAQEJAAAIAADHAQAAAgQKAAAEAADHAQAA
 ### boot-args
 
 ```text
-debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpcheck -ibtcompatdbg igfxonln=1 igfxonlnfbs=0x0100 igfxfcms=1 igfxfcmsfbs=0x0100 -igfxmpc -ibtpwrap
+debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpcheck -rtbtcompatdbg igfxonln=1 igfxonlnfbs=0x0100 igfxfcms=1 igfxfcmsfbs=0x0100 -igfxmpc=600 -rtbtlefix
 ```
 
 | 参数 | 作用 |
@@ -159,15 +160,15 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | `-igfxblr` | 启用 WhateverGreen 的笔记本背光寄存器修复 |
 | `-vi2c-force-polling` | VoodooI2C 强制轮询，提升 I2C 触控板稳定性 |
 | `-btlfxa2dpcheck` | BlueToolFixup 的蓝牙音频 A2DP 兼容检查，避免音频通道过早断开 |
-| `-ibtcompatdbg` | `RealtekBTPatcher` 调试输出；稳定后可移除 |
+| `-rtbtcompatdbg` | `RealtekBTPatcher` 调试输出；稳定后可移除 |
 | `igfxonln=1` | 强制显示在线（force online），HDMI 点亮必需 |
 | `igfxonlnfbs=0x0100` | 仅对 FB1 应用 force-online；`0x0100` 是 FB1 的位掩码 |
 | `igfxfcms=1` | 强制完成 modeset，HDMI 点亮必需 |
 | `igfxfcmsfbs=0x0100` | 仅对 FB1 应用强制 modeset |
-| `-igfxmpc` | 裸标志，提高 WhateverGreen 的最大像素时钟限制；**不要写 `-igfxmpc=600`** |
-| `-ibtpwrap` | 启用 `RealtekBTPatcher` 的 BLE 事件注入（2.6.2：Data Length / Cancel Complete）；不加时只安装 hook、只计数（仍会无条件清 EDL bit），不追加事件 |
+| `-igfxmpc=600` | 提高 WhateverGreen 的最大像素时钟限制。Lilu `checkKernelArgument` 忽略 `=value`，600 不生效；生效的是 WhateverGreen 默认的 **675 MHz** |
+| `-rtbtlefix` | 启用上游 `RealtekBTPatcher` 的 Tahoe BLE HID 修复：单事件 LE Data Length Change、cancel-complete 补全、EDL bit 清理 |
 
-> `-igfxmpc` 是开关，不是键值参数。WhateverGreen 不解析 `=600`；其内部默认将上限设为 **675,000,000Hz**。但 675MHz 并不等于 4K60 可用，原因见 [HDMI 文档第 8 节](./docs/HDMI-修复记录.md#8-为什么-4k-仍然不可用)。
+> `-igfxmpc` 是开关，Lilu 的 `checkKernelArgument` 会忽略 `=600`；WhateverGreen 内部默认将上限设为 **675,000,000Hz**。本机 `config.plist` 里的 `-igfxmpc=600` 可以工作，但 600 这个数值并不生效；675MHz 也不等于 4K60 可用，原因见 [HDMI 文档第 8 节](./docs/HDMI-修复记录.md#8-为什么-4k-仍然不可用)。
 
 ### 核心 Kext / ACPI
 
@@ -179,10 +180,11 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | 内置音频 | `AppleALC.kext` | 版本与 layout-id 待核对 |
 | 触控板 | `VoodooI2C.kext`、`VoodooI2CHID.kext` | 版本待核对 |
 | 键盘 | `VoodooPS2Controller.kext` | 版本待核对 |
-| Wi-Fi | `AirPortRTW.kext` | 1.3.1-beta.4-coex，使用 [RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) 的共存补丁构建 |
-| 蓝牙固件 | `RealtekBluetoothFirmware.kext` | 1.0.2 官方 release 二进制 |
-| 蓝牙兼容 | `BlueToolFixup.kext` | 2.7.3 |
-| BLE HID 修复 | `RealtekBTPatcher.kext` | [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) |
+| Wi-Fi | `AirPortRTW.kext` | **1.3.1** 官方 release（2026-12-23；含蓝牙共存 PR #9、Beta 5 TX 修复） |
+| 蓝牙固件 | `RealtekBluetoothFirmware.kext` | **1.0.0** 官方 release（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware)） |
+| 蓝牙兼容 | `BlueToolFixup.kext` | 2.7.3（[Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26)，已同步上游 BrcmPatchRAM master） |
+| BLE HID 修复 | `RealtekBTPatcher.kext` | **1.0.0**；上游 `RealtekBluetoothFirmware` 自带 BTPatcher + 用户 [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) 分支构建 |
+| NVMe 兼容 | `PC611Probe.kext` / `PC611ProbeLegacy.kext` | 1.2.9（[Emilelu/PC611Probe](https://github.com/Emilelu/PC611Probe)，Tahoe / Big Sur 按 MinKernel 互斥） |
 | 禁用 MX250 | `SSDT-Disable_GPU_RP05.aml` | 本机 ACPI 定制 |
 
 > 表中未给出的 kext 版本一律以 `EFI/OC/Kexts/*/Contents/Info.plist` 与 `CHANGELOG.md` 为准，不在文档中猜测版本号。
@@ -197,15 +199,15 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 
 ### Wi-Fi
 
-- 驱动：`AirPortRTW.kext` 1.3.1-beta.4-coex（上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) `1.0.0-beta` @`40e04c4`，AirPortRTW 1.3.1 Beta 4，2026-12-15）
-- 共存补丁：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix)，在 AirPortRTW 1.3.1 Beta 4 上保留 `rtw88_force_wifi_only()` 禁用的单一源码改动（eFuse btcoex）；同时包含 1.3.0 的 live TX rate/MCS/NSS 与 1.3.1 Beta 1–4 的 TX 吞吐修复
-- 实测：**WPA3-Personal 可连接**；1.2.1-coex 的 300M 宽带实测仅 77–154 Mbps，1.3.1-beta.4-coex 升级后待重启复测（[300M 测速与吞吐修复](./docs/WiFi-300M测速与吞吐修复.md)）
+- 驱动：`AirPortRTW.kext` **1.3.1**（上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) 正式 release，2026-12-23）；包含 Beta 5 的 TX pull 限制/提前恢复，以及已合并的 [PR #9](https://github.com/JoMei9019-real/AirPort-RTW/pull/9)（移除多余的 Wi-Fi-only 调用、保留硬件 eFuse btcoex）
+- 旧 fork：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) 的同一修改已被上游合并；本机不再需要旧 fork 构建
+- 实测：**WPA3-Personal 可连接**；1.2.1-coex 的 300M 宽带实测仅 77–154 Mbps，正式版 1.3.1 升级后待重启复测（[300M 测速与吞吐修复](./docs/WiFi-300M测速与吞吐修复.md)）
 
 ### 蓝牙
 
-- 固件：`RealtekBluetoothFirmware.kext` 1.0.2（官方 release 二进制）
+- 固件：`RealtekBluetoothFirmware.kext` **1.0.0**（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) 官方 release 二进制）
 - 兼容层：`BlueToolFixup.kext` 2.7.3
-- BLE HID 修复：`RealtekBTPatcher.kext` + `-ibtpwrap`
+- BLE HID 修复：上游仓库自带 `RealtekBTPatcher.kext` **1.0.0**（用户 PR #1 分支构建）+ `-rtbtlefix`；旧 `IntelBTPatcher.kext` 2.6.2 已移除。详见 [Kext 上游更新](./docs/Kext上游更新-2026-12-23.md)
 - 实测：BLE HID 键盘配对成功；Xbox 手柄（Classic BR/EDR）无需补丁
 
 蓝牙修复的根因、HCI 事件注入字节与安全开关，见 [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md)。Wi-Fi 与蓝牙共用 RF / 天线的共存问题、`AirPort_RTW88` 与 `AirPortRTW` 不可同时加载、`RealtekBluetoothFirmware` 必须使用官方 release 等注意事项，见 [docs/WiFi-与蓝牙共存.md](./docs/WiFi-与蓝牙共存.md)。
@@ -220,7 +222,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | 内置音频 layout-id 未记录 | 待核对 | AppleALC 已集成，但 codec 型号与 layout-id 需要从本机 `config.plist` 补齐 |
 | HDMI 音频未实听 | 待验证 | 日志有 `fEnableAudio=1`，但未记录独立扬声器测试结果 |
 | macOS 更新可能破坏补丁 | 常见风险 | `RealtekBTPatcher`、`RealtekAirPortRTWFix` 与 WhateverGreen 的二进制匹配可能随系统更新失效；更新前备份 EFI |
-| 不要使用 `-igfxmpc=600` | 配置陷阱 | WEG 只识别裸标志，数值被忽略；提升到 675MHz 也不解决 4K60 |
+| `-igfxmpc=600` 的数值不生效 | 配置说明 | Lilu `checkKernelArgument` 忽略 `=value`；实际默认 675MHz。可以保留该写法，但不要指望 600 生效，也不解决 4K60 |
 | 不要给 HDMI 加 `CNConnectorAlwaysConnected` | 配置陷阱 | `flags 0x0008` 会让 HDMI 也按内屏处理，port-number=0 与内屏冲突，导致黑屏 |
 
 > 更多会直接导致黑屏、卡启动或 20 分钟开机的配置陷阱，以及 `Cmd+S` 单用户恢复流程，见 [docs/疑难问题与修复记录.md](./docs/疑难问题与修复记录.md)。
@@ -243,6 +245,7 @@ hp-efi-repo/
 ├── docs/
 │   ├── BIOS-设置.md
 │   ├── HDMI-修复记录.md
+│   ├── Kext上游更新-2026-12-23.md
 │   ├── WiFi-300M测速与吞吐修复.md
 │   ├── WiFi-与蓝牙共存.md
 │   ├── 完整配置清单与已修复项.md
@@ -292,7 +295,7 @@ hp-efi-repo/
   - [PR #515](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/pull/515) —— 三条 `IOUSBHostIOSource::io` 路径的参考实现。
   - [issue #497](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/497) —— Tahoe 上 BLE 键盘配对失败的相关讨论。
 - [if-lensman/Hackintosh-MacPro7-1-EFI](https://github.com/if-lensman/Hackintosh-MacPro7-1-EFI) —— Tahoe `IOUSBHostIOSource::io` 的 `newIOSourceIOCompletion` / `Rjj` / `Bundled` 三路 hook 与去重思路。
-- [thegwchr/RealtekBluetoothFirmware](https://github.com/thegwchr/RealtekBluetoothFirmware) —— RTL8821C 固件加载器，本机使用 1.0.2 官方 release 二进制。
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器兼 `RealtekBTPatcher` 上游；本机使用 1.0.0 官方 release + PR #1 的 BTPatcher。
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) —— `BlueToolFixup` 上游，使第三方蓝牙控制器可被 `bluetoothd` 接受。
 - [soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix](https://github.com/soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix) —— 证明 `status=4803 isPairing=0` 在成功配对日志中同样会出现，排除误导性线索。
 - [flxxxxddd/SimpleMtkBtFw](https://github.com/flxxxxddd/SimpleMtkBtFw) —— MT7922 的同类修复；其 [PR #3](https://github.com/flxxxxddd/SimpleMtkBtFw/pull/3) 提供 `HCI_LE_Set_Data_Length (0x2022)` 替代方案。
@@ -301,7 +304,7 @@ hp-efi-repo/
 ### Wi-Fi
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游，Realtek 原生 `IO80211` Wi-Fi 驱动。
-- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— AirPortRTW 1.3.1 Beta 4 的 Realtek BT 共存补丁构建（并含 1.3.1 吞吐修复）。
+- [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— 旧 fork（其 `rtw88_force_wifi_only()` 修复已合并进上游 AirPortRTW 1.3.1）。
 
 ### Safari / WebKit
 
@@ -315,7 +318,7 @@ hp-efi-repo/
 
 ### 同作者相关仓库
 
-- [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) —— 本机 BLE HID 修复的实现与完整技术说明。
+- [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) —— 历史 IntelBTPatcher 派生实现（2.6.2）；本机已改用上游 RealtekBTPatcher，仓库保留作调查记录。
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— Wi-Fi / 蓝牙共存补丁。
 - [Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26) —— BlueToolFixup 的 macOS 26.7 兼容修复（已同步上游 BrcmPatchRAM 2.7.3）。
 

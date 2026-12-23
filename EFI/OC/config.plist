@@ -408,6 +408,42 @@
 			</dict>
 			<dict>
 				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>PC611Probe.kext</string>
+				<key>Comment</key>
+				<string>SK hynix PC611 early MSI-X fix (macOS 12+)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/PC611Probe</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string>21.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>PC611ProbeLegacy.kext</string>
+				<key>Comment</key>
+				<string>SK hynix PC611 MSI-X reallocation (Big Sur)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/PC611ProbeLegacy</string>
+				<key>MaxKernel</key>
+				<string>20.99.99</string>
+				<key>MinKernel</key>
+				<string>20.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
 				<string>VirtualSMC.kext</string>
@@ -788,6 +824,24 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>RealtekBluetoothFirmware.kext</string>
+				<key>Comment</key>
+				<string>Realtek Bluetooth Firmware</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/RealtekBluetoothFirmware</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>BlueToolFixup.kext</string>
 				<key>Comment</key>
 				<string>V2.7.3</string>
@@ -896,24 +950,6 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>RealtekBluetoothFirmware.kext</string>
-				<key>Comment</key>
-				<string>Realtek Bluetooth Firmware</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/RealtekBluetoothFirmware</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string></string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
 				<string>VoodooI2C.kext</string>
 				<key>Comment</key>
 				<string>VoodooI2C controller</string>
@@ -968,13 +1004,13 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>IntelBTPatcher.kext</string>
+				<string>RealtekBTPatcher.kext</string>
 				<key>Comment</key>
-				<string>disabled: caused kernel freeze when pairing BT keyboard</string>
+				<string>RealtekBTPatcher 1.0.0 (upstream PR #1: RTL8821CE LE HID + cancel-complete fix)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/IntelBTPatcher</string>
+				<string>Contents/MacOS/RealtekBTPatcher</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
@@ -1298,10 +1334,10 @@
 				<data>
 				ZGVidWc9MHgxMDAga2VlcHN5bXM9MSAtdiAtYW1maXBh
 				c3NiZXRhIC1pZ2Z4YmxyIC12aTJjLWZvcmNlLXBvbGxp
-				bmcgLWJ0bGZ4YTJkcGNoZWNrIC1pYnRjb21wYXRkYmcg
-				aWdmeG9ubG49MSBpZ2Z4b25sbmZicz0weDAxMDAgaWdm
-				eGZjbXM9MSBpZ2Z4ZmNtc2Zicz0weDAxMDAgLWlnZnht
-				cGM9NjAwIC1pYnRwd3JhcA==
+				bmcgLWJ0bGZ4YTJkcGNoZWNrIC1ydGJ0Y29tcGF0ZGJn
+				IGlnZnhvbmxuPTEgaWdmeG9ubG5mYnM9MHgwMTAwIGln
+				ZnhmY21zPTEgaWdmeGZjbXNmYnM9MHgwMTAwIC1pZ2Z4
+				bXBjPTYwMCAtcnRidGxlZml4
 				</data>
 				<key>csr-active-config</key>
 				<data>

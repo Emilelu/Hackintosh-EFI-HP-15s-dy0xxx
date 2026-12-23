@@ -13,6 +13,16 @@ This project follows [Semantic Versioning](https://semver.org/); dates use local
 - Add HDMI audio listening test results
 - Verify the actual version numbers of OpenCore and all kexts against the final EFI binaries
 
+## [1.3.0] - 2026-12-23
+
+### Changed
+
+- Audited and updated the third-party kexts against upstream: `AirPortRTW.kext` → 1.3.1 official release (includes PR #9 coexistence fix and Beta 5 TX fixes); `WhateverGreen.kext` → 1.7.2 (built in Release from upstream master `17a7874`); `SimpleHDA.kext` → 1.0.4; `PC711ProbeForce.kext` → 1.8.2; `RealtekRTL8111.kext` → 3.0.0.
+- `RealtekBluetoothFirmware.kext` → 1.0.0 official release (`Nguyen12345tt/RealtekBluetoothFirmware`); `PC611Probe.kext` / `PC611ProbeLegacy.kext` → 1.2.9.
+- **BTPatcher migration**: removed `IntelBTPatcher.kext` 2.6.2 (old `Emilelu/RealtekBTPatcher` fork) and switched to upstream `RealtekBluetoothFirmware`'s own `RealtekBTPatcher.kext` 1.0.0 (built from user PR #1 branch with RTL8821CE Tahoe BLE HID / cancel-complete fixes). `Kernel → Add` and the ESP are synced; boot-args are now `-rtbtlefix -rtbtcompatdbg` (removed `-ibtpwrap -ibtcompatdbg`).
+- Bluetooth load order changed to `Lilu → RealtekBluetoothFirmware → BlueToolFixup → RealtekBTPatcher`; the repo config now includes the actually used `PC611Probe*.kext` entries; corrected the `-igfxmpc=600` note (Lilu ignores the value; WEG uses its 675 MHz default).
+- Docs: added `Kext-Upstream-Update-2026-12-23.md` (and Chinese); updated versions/arguments in README, Wi-Fi docs and the complete checklist; old BTPatcher investigations are marked historical at the top. No reboot has happened, so actual loading of the new kexts remains to be verified.
+
 ## [1.2.0] - 2026-12-21
 
 ### Changed

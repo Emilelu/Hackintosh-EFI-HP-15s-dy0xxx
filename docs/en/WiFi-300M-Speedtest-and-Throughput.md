@@ -10,7 +10,7 @@ On **AirPortRTW 1.2.1-coex**, this machine's 300M broadband measured only **77�
 
 `wdutil info` on 1.2.1-coex showed `MCS Index 0` / `Tx Rate 108.0 Mbps`, which **are not live link values**: the MCS query in `AirPortRTW.cpp` writes `d->index = 0` (comment: `live TX-MCS export is not wired yet`), and `handleRequestRATE()` takes the largest legacy supported-rate IE from the AP beacon, 54Mbps×2=108. Since 1.3.0 the driver reads live TX rate / MCS / NSS from the firmware RA `ra_report`.
 
-Upstream **AirPortRTW 1.3.1 Beta 1–4** (`1.0.0-beta` @40e04c4, 2026-12-15) is the throughput-fix line: full-ring TX retry, TX wakeup recovery, AWDL hop gating by default, DMA bounce buffers, RX latency/DMA bounds, BlockAck gap cleanup. The machine now has 1.3.1-beta.4-coex in the ESP; **re-test after reboot**.
+Upstream **AirPortRTW 1.3.1** ([official v1.3.1](https://github.com/JoMei9019-real/AirPort-RTW/releases/tag/v1.3.1), 2026-12-23) is the throughput-fix line: Beta 1–4 full-ring TX retry, TX wakeup recovery, AWDL hop gating by default, DMA bounce buffers, RX latency/DMA bounds, BlockAck gap cleanup, plus Beta 5 bounded TX pulls / earlier resume of pending packets and the merged coexistence PR #9. The machine now has the official **1.3.1** in the ESP; **re-test after reboot**.
 
 ## 1.2.1-coex measurements
 
@@ -41,13 +41,14 @@ macOS networkQuality -I en0 | built in | 76.94 down / 23.89 up Mbps, idle 76.0ms
 
 > Tests must bypass the Clash Verge TUN (utun1024/198.18.0.1): temporarily add a host route for the test server via 192.168.2.1 and temporarily set Wi-Fi DNS to 192.168.2.1, then remove them and restore DNS=114.114.114.114. `networkQuality` by default took the tunnel to Japan (57.67Mbps) and is not a Wi-Fi test.
 
-## What AirPortRTW 1.3.1 Beta 4 brings
+## Fixes in AirPortRTW 1.3.1
 
 - **1.3.0**: live firmware TX rate/MCS/NSS reporting (replaces the static `0`/`108` placeholders), RTL8821C link-noise estimate, Private Wi-Fi Address, open-network fix, restored periodic Wi-Fi/BT coexistence checks.
 - **1.3.1 Beta 1**: QoS HT Control RX handling and counters.
 - **1.3.1 Beta 2**: AWDL off-channel hop gating by default, full-ring TX retry, BE progress diagnostics.
 - **1.3.1 Beta 3**: DMA bounce-buffer reuse and physical-map indexing.
 - **1.3.1 Beta 4**: TX wakeup recovery, RX latency/DMA-copy bounds, BlockAck gap expiry cleanup, and IORegistry queue/drop/reorder/DMA counters.
+- **1.3.1 Beta 5 / final**: bound TX pulls and resume pending packets sooner; merged PR #9 (removes the redundant `rtw88_force_wifi_only()` startup call and keeps hardware eFuse btcoex).
 
 ## Verification after upgrade
 
@@ -55,7 +56,7 @@ After reboot:
 
 ```bash
 ioreg -lw0 -c AirPortRTW | grep DriverBuild
-# expected: 1.3.1-beta.4-coex
+# expected: 1.3.1
 ```
 
 Then repeat speedtest-go (`--server 3633`, various thread counts) via the direct routing above and record whether it reaches 300M. **Do not mark it solved until the re-test.**

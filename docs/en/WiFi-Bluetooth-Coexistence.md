@@ -10,8 +10,8 @@ The RTL8821CE is a **Wi-Fi + Bluetooth combo** chip: Wi-Fi runs over PCIe and Bl
 
 | Function | Bus | Hardware ID | Driver / Component |
 |:---|:---|:---|:---|
-| Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1-beta.4-coex + `RealtekAirPortRTWFix` |
-| Bluetooth | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.2 (official release) + `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
+| Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1 + `RealtekAirPortRTWFix` |
+| Bluetooth | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.0 (official release) + `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
 | RF / antenna | — | 2.4GHz / 5GHz shared | Hardware coexistence arbitration; cannot be fully isolated on the driver side |
 
 > Key fact about combo cards: **Wi-Fi and Bluetooth cannot both use the same band at full load at the same time**. The conflict between 2.4GHz Wi-Fi and Bluetooth audio / BLE is the most obvious; 5GHz Wi-Fi is much farther away in frequency from Bluetooth, so the practical impact is much smaller.
@@ -37,19 +37,19 @@ The RTL8821CE is a **Wi-Fi + Bluetooth combo** chip: Wi-Fi runs over PCIe and Bl
 
 ## 4. Fix Combination
 
-### 4.1 Wi-Fi: AirPortRTW 1.3.1-beta.4-coex + RealtekAirPortRTWFix
+### 4.1 Wi-Fi: official AirPortRTW 1.3.1 (with the merged coexistence fix)
 
-- **`AirPortRTW.kext` 1.3.1-beta.4-coex**: based on upstream [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) `1.0.0-beta` @`40e04c4` (AirPortRTW 1.3.1 Beta 4, 2026-12-15), providing a native macOS `IO80211` Wi-Fi interface for the RTL8821CE. Since 1.3.0, TX rate/MCS/NSS use live firmware data and add an RTL8821C noise estimate, Private Wi-Fi Address and an open-network fix; 1.3.1 Beta 1–4 add QoS HT Control, AWDL hop gating by default, full-ring TX retry, TX wakeup recovery, DMA bounce buffers and RX latency/DMA bounds (also includes the 1.2.1 PCI TX serialization).
-- **`RealtekAirPortRTWFix`**: [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix), whose only source change on AirPortRTW 1.3.1 Beta 4 is commenting out the `rtw88_force_wifi_only()` call in `AirPortRTW::start()`, so the eFuse btcoex setting is not cleared and RTL8821CE Wi-Fi / BT RF coexistence is preserved (upstream 1.3.x already preserves it in `RTW88PCIDevice::start()`). Use its build as described there; **do not keep two copies of `AirPortRTW` from unknown sources**.
-- Verified on this machine: **WPA3-Personal connects normally**, and the frequency of Bluetooth audio / BLE disconnects drops noticeably when Wi-Fi is busy. The 1.2.1-coex 300M broadband measurement reached only 77–154 Mbps (average 108.79, max 154.28); a re-test after the 1.3.1-beta.4-coex upgrade is pending a reboot (see [300M speed test and throughput fix](./WiFi-300M-Speedtest-and-Throughput.md)).
+- **`AirPortRTW.kext` 1.3.1**: the official [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) release ([v1.3.1](https://github.com/JoMei9019-real/AirPort-RTW/releases/tag/v1.3.1), 2026-12-23), providing a native macOS `IO80211` Wi-Fi interface for the RTL8821CE. Since 1.3.0, TX rate/MCS/NSS use live firmware data and add an RTL8821C noise estimate, Private Wi-Fi Address and an open-network fix; 1.3.1 Beta 1–4 add QoS HT Control, AWDL hop gating by default, full-ring TX retry, TX wakeup recovery, DMA bounce buffers and RX latency/DMA bounds; the final release also adds Beta 5 TX pull limiting / earlier resume of pending packets and the merged PR #9 (removes the redundant Wi-Fi-only call and keeps hardware eFuse btcoex).
+- **Old fork `RealtekAirPortRTWFix`**: [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) is the earlier coexistence build (with `rtw88_force_wifi_only()` disabled). That change was merged upstream via [PR #9](https://github.com/JoMei9019-real/AirPort-RTW/pull/9) in 1.3.1, so this machine now uses the upstream official release instead of the old fork build. Do not enable multiple `AirPortRTW` copies.
+- Verified on this machine: **WPA3-Personal connects normally**; the 1.2.1-coex 300M broadband measurement reached only 77–154 Mbps (average 108.79, max 154.28); a re-test after the official 1.3.1 upgrade is pending a reboot (see [300M speed test and throughput fix](./WiFi-300M-Speedtest-and-Throughput.md)).
 
 ### 4.2 Bluetooth: the Official Release Binary Is Mandatory
 
 | Component | Version | Requirement |
 |:---|:---|:---|
-| `RealtekBluetoothFirmware.kext` | **1.0.2** | **Must use the official release binary**; do not use a self-compiled build |
+| `RealtekBluetoothFirmware.kext` | **1.0.0** | **Use the official release binary** (Nguyen12345tt/RealtekBluetoothFirmware 1.0.0); the old 1.0.2 build is no longer used |
 | `BlueToolFixup.kext` | 2.7.3 | Use a version that matches Tahoe so that `bluetoothd` accepts third-party controllers |
-| `RealtekBTPatcher.kext` | Release from the same author's repository | BLE HID event injection patch, used with `-ibtpwrap` |
+| `RealtekBTPatcher.kext` | 1.0.0 | Upstream `RealtekBluetoothFirmware` BTPatcher + user PR #1 branch; use `-rtbtlefix`; old `IntelBTPatcher.kext` removed |
 
 > **Measured lesson: a self-compiled `RealtekBluetoothFirmware` completely breaks Bluetooth RX** — the controller enumerates and can upload firmware, but scans find no advertising at all (zero advertising, zero devices), so a BLE keyboard naturally cannot pair either. The cause is related to firmware / config resource packaging or post-download state handling in the self-compiled artifact; do not waste time on it — use the official 1.0.2 release binary directly.
 
@@ -59,7 +59,7 @@ The RTL8821CE is a **Wi-Fi + Bluetooth combo** chip: Wi-Fi runs over PCIe and Bl
 
 - Both try to match the same Realtek PCI device (`10EC:C821`); loading both causes duplicate matching, `IOService` contention, and a random winner for binding, manifesting as intermittent Wi-Fi, boot hangs, or even kernel panics.
 - `AirPort_RTW88` targets the RTW88 series (such as the RTL8822CE), and its device ID table differs from the RTL8821CE `AirPortRTW` path; mixing them yields no benefit.
-- Keep only `AirPortRTW.kext` 1.3.1-beta.4-coex (with the `RealtekAirPortRTWFix` fix).
+- Keep only `AirPortRTW.kext` 1.3.1 (with the `RealtekAirPortRTWFix` fix).
 
 ## 5. Recommended Load Order
 
@@ -67,8 +67,8 @@ In `Kernel → Add`, keep the following relative order (the exact `BundlePath` d
 
 ```text
 Lilu.kext
-AirPortRTW.kext                 (1.3.1-beta.4-coex + RealtekAirPortRTWFix build)
-RealtekBluetoothFirmware.kext   (1.0.2 official release)
+AirPortRTW.kext                 (1.3.1 + RealtekAirPortRTWFix build)
+RealtekBluetoothFirmware.kext   (1.0.0 official release)
 BlueToolFixup.kext              (2.7.3)
 RealtekBTPatcher.kext
 ```
@@ -97,11 +97,11 @@ ioreg -lw0 | grep -i "10ec,c821" -A 5
 # Bluetooth controller and paired devices
 system_profiler SPBluetoothDataType
 
-# RealtekBTPatcher injection counters
-ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
+# Confirm the upstream RealtekBTPatcher is loaded
+kmutil showloaded --list-only | grep RealtekBTPatcher
 ```
 
-- Confirm `IBTPWrapEnabled=Y` and `IBTPInjected>=1` (during BLE HID pairing).
+- Confirm `RealtekBTPatcher` is loaded; during BLE HID pairing observe `-rtbtlefix` and verify pairing.
 - After pairing the BLE keyboard, leave it idle for 10 minutes with Wi-Fi traffic active and observe whether it drops.
 - While playing Bluetooth audio, run a Wi-Fi speed test at the same time and record whether stuttering occurs.
 
@@ -130,7 +130,7 @@ ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) — upstream of AirPortRTW.
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — Wi-Fi / Bluetooth coexistence fix.
-- [thegwchr/RealtekBluetoothFirmware](https://github.com/thegwchr/RealtekBluetoothFirmware) — Realtek Bluetooth firmware loader (this machine uses the 1.0.2 official release).
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) — Realtek Bluetooth firmware loader and upstream `RealtekBTPatcher` (this machine uses the 1.0.0 official release + PR #1 BTPatcher).
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) — upstream of BlueToolFixup.
 - [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) — BLE HID event injection patch.
 - This repository's [Bluetooth BLE HID fix notes](./Bluetooth-BLE-HID-Fix.md) — details of the Bluetooth-side event injection.

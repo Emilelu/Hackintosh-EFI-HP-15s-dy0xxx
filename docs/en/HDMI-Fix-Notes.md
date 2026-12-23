@@ -430,7 +430,7 @@ During troubleshooting, **7 different 128-byte EDID variants** were constructed 
 ### Things Not to Do
 
 1. **Do not add `CNConnectorAlwaysConnected (flags 0x0008)` to an HDMI connector.** This flag is intended for internal displays/LVDS; when added to an external connector, the port-number calculation conflicts with the internal display and causes an immediate black screen. `con0`'s `flags=0x0098` contains this bit and is specific to the internal display — do not copy it to con1.
-2. **Do not write `-igfxmpc=600`.** WhateverGreen only checks whether `-igfxmpc` is present and does not parse the value after the equals sign. To change the limit, only use properties/code paths supported by WEG, and 675MHz still does not equal 4K60.
+2. You may write `-igfxmpc=600`, but 600 is ignored (same as the bare flag). WhateverGreen only checks whether `-igfxmpc` is present and does not parse the value after the equals sign. To change the limit, only use properties/code paths supported by WEG, and 675MHz still does not equal 4K60.
 3. **Do not brute-force scan busId values.** Decode the VBT first, confirm the `ddc_pin` and DDI mapping, and then decide the `busId`. Blindly trying 0–6 may knock out the internal display or break the audio path.
 4. **Do not copy someone else's EDID.** EDID contains vendor, model, serial number, and DTD; a wrong EDID will cause macOS to select the wrong mode.
 5. **Do not mix `framebuffer-con0-alldata` with `framebuffer-con1-*` at the same time.** When the same connector is overwritten by two sets of keys, the final value depends on WEG's processing order and is extremely difficult to debug.

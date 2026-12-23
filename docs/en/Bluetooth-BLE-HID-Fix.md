@@ -1,7 +1,9 @@
+> ⚠️ **Historical note (2026-12-21)**: the `IntelBTPatcher.kext` / `RealtekBTPatcher` 2.6.2 references, `IBTP*` counters and `-ibtpwrap` / `-ibtcompatdbg` arguments below describe the pre-migration implementation. Since 2026-12-23 this machine uses the upstream `RealtekBTPatcher.kext` 1.0.0 (`-rtbtlefix` / `-rtbtcompatdbg`). For the current state see [Kext upstream update (2026-12-23)](./Kext-Upstream-Update-2026-12-23.md).
+
 # Bluetooth BLE HID fix notes (RTL8821CE / macOS Tahoe 26.7.3)
 
 > Machine: HP 15s-dy0xxx (i7-8565U / RTL8821CE `0BDA:B00A`) | OS: macOS Tahoe 26.7.3 (25G342)
-> Current driver: **IntelBTPatcher.kext (RealtekBTPatcher) 2.6.2** (2026-12-21)
+> Driver at the time (historical): **IntelBTPatcher.kext (RealtekBTPatcher) 2.6.2** (2026-12-21)
 
 ## 1. Summary
 
@@ -120,7 +122,7 @@ Local build: `RealtekBTPatcher/scripts/build-local.sh 2.6.2`.
 [PR #515](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/pull/515) ·
 [issue #497](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/497) ·
 [if-lensman/Hackintosh-MacPro7-1-EFI](https://github.com/if-lensman/Hackintosh-MacPro7-1-EFI) ·
-[thegwchr/RealtekBluetoothFirmware](https://github.com/thegwchr/RealtekBluetoothFirmware) ·
+[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) ·
 [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) ·
 [soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix](https://github.com/soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix) ·
 [flxxxxddd/SimpleMtkBtFw](https://github.com/flxxxxddd/SimpleMtkBtFw) ·

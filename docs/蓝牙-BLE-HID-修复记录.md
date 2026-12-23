@@ -1,7 +1,9 @@
+> ⚠️ **历史记录（2026-12-21）**：本文的 `IntelBTPatcher.kext` / `RealtekBTPatcher` 2.6.2 与 `IBTP*`、`-ibtpwrap`、`-ibtcompatdbg` 是迁移前实现。2026-12-23 起已改用上游 `RealtekBTPatcher.kext` 1.0.0（`-rtbtlefix` / `-rtbtcompatdbg`）。当前状态见 [Kext 上游更新（2026-12-23）](./Kext上游更新-2026-12-23.md)。
+
 # 蓝牙 BLE HID 修复记录（RTL8821CE / macOS Tahoe 26.7.3）
 
 > 机型：HP 15s-dy0xxx（i7-8565U / RTL8821CE `0BDA:B00A`）｜系统：macOS Tahoe 26.7.3（25G342）
-> 当前驱动：**IntelBTPatcher.kext（RealtekBTPatcher）2.6.2**（2026-12-21）
+> 当时驱动（历史）：**IntelBTPatcher.kext（RealtekBTPatcher）2.6.2**（2026-12-21）
 
 ## 1. 结论速览
 
@@ -115,7 +117,7 @@ boot-args（本机实际）：`-btlfxa2dpcheck -ibtcompatdbg -ibtpwrap`
 [PR #515](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/pull/515) ·
 [issue #497](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/497) ·
 [if-lensman/Hackintosh-MacPro7-1-EFI](https://github.com/if-lensman/Hackintosh-MacPro7-1-EFI) ·
-[thegwchr/RealtekBluetoothFirmware](https://github.com/thegwchr/RealtekBluetoothFirmware) ·
+[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) ·
 [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) ·
 [soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix](https://github.com/soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix) ·
 [flxxxxddd/SimpleMtkBtFw](https://github.com/flxxxxddd/SimpleMtkBtFw) ·

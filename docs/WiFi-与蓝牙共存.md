@@ -10,8 +10,8 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 | 功能 | 总线 | 硬件 ID | 驱动 / 组件 |
 |:---|:---|:---|:---|
-| Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1-beta.4-coex + `RealtekAirPortRTWFix` |
-| 蓝牙 | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.2（官方 release）+ `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
+| Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1 + `RealtekAirPortRTWFix` |
+| 蓝牙 | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.0（官方 release）+ `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
 | RF / 天线 | — | 2.4GHz / 5GHz 共用 | 硬件共存仲裁，驱动侧不可完全隔离 |
 
 > 二合一卡的关键事实：**Wi-Fi 与蓝牙不能同时满负荷使用同一频段**。2.4GHz Wi-Fi 与蓝牙音频 / BLE 的冲突最明显；5GHz Wi-Fi 与蓝牙的频段间隔大，实际影响小得多。
@@ -37,19 +37,19 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 ## 4. 修复组合
 
-### 4.1 Wi-Fi：AirPortRTW 1.3.1-beta.4-coex + RealtekAirPortRTWFix
+### 4.1 Wi-Fi：AirPortRTW 1.3.1 官方版（已含合并的蓝牙共存修复）
 
-- **`AirPortRTW.kext` 1.3.1-beta.4-coex**：基于上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) 的 `1.0.0-beta` @`40e04c4`（AirPortRTW 1.3.1 Beta 4，2026-12-15），提供 RTL8821CE 的 macOS 原生 `IO80211` Wi-Fi 接口。1.3.0 起 TX rate/MCS/NSS 使用 live firmware 数据并增加 RTL8821C 噪声估计、Private Wi-Fi Address 与开放网络修复；1.3.1 Beta 1–4 含 QoS HT Control、AWDL hop 默认门控、full-ring TX retry、TX wakeup recovery、DMA bounce buffer 与 RX latency/DMA bounds 等吞吐修复（也包含 1.2.1 的 PCI TX 串行化）。
-- **`RealtekAirPortRTWFix`**：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix)，在 AirPortRTW 1.3.1 Beta 4 上保留唯一源码改动：`AirPortRTW::start()` 的 `rtw88_force_wifi_only()` 被注释，eFuse btcoex 设置不被清零，修复 RTL8821CE 的 Wi-Fi / BT 射频共存（上游 1.3.x 已在 `RTW88PCIDevice::start()` 保留该设置）。实际使用时按该仓库的说明用其构建，**不要同时保留两个来源不明的 `AirPortRTW` 副本**。
-- 本机验证：**WPA3-Personal 可正常连接**，Wi-Fi 繁忙时蓝牙音频 / BLE 的断连频率明显下降。1.2.1-coex 的 300M 宽带实测只有 77–154 Mbps（平均 108.79，最高 154.28）；升级 1.3.1-beta.4-coex 后的复测待重启（见 [300M 测速与吞吐修复](./WiFi-300M测速与吞吐修复.md)）。
+- **`AirPortRTW.kext` 1.3.1**：上游 [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) 的正式 release（2026-12-23，[v1.3.1](https://github.com/JoMei9019-real/AirPort-RTW/releases/tag/v1.3.1)），提供 RTL8821CE 的 macOS 原生 `IO80211` Wi-Fi 接口。1.3.0 起 TX rate/MCS/NSS 使用 live firmware 数据并增加 RTL8821C 噪声估计、Private Wi-Fi Address 与开放网络修复；1.3.1 Beta 1–4 含 QoS HT Control、AWDL hop 默认门控、full-ring TX retry、TX wakeup recovery、DMA bounce buffer 与 RX latency/DMA bounds；正式版还包含 Beta 5 的 TX pull 限制 / 提前恢复待发帧，以及已合并的 PR #9（移除 `start()` 中多余的 Wi-Fi-only 调用并保留硬件 eFuse btcoex）。
+- **旧 fork `RealtekAirPortRTWFix`**：[Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) 是此前的共存补丁构建（`rtw88_force_wifi_only()` 未调用）；该改动已由上游 [PR #9](https://github.com/JoMei9019-real/AirPort-RTW/pull/9) 合并进 1.3.1，因此本机现在直接使用上游官方 release，不再装旧 fork 构建。不要把多个 `AirPortRTW` 副本同时启用。
+- 本机验证：**WPA3-Personal 可正常连接**；1.2.1-coex 的 300M 宽带实测只有 77–154 Mbps（平均 108.79，最高 154.28）；升级正式版 1.3.1 后的复测待重启（见 [300M 测速与吞吐修复](./WiFi-300M测速与吞吐修复.md)）。
 
 ### 4.2 蓝牙：官方 release 二进制是硬性要求
 
 | 组件 | 版本 | 要求 |
 |:---|:---|:---|
-| `RealtekBluetoothFirmware.kext` | **1.0.2** | **必须使用官方 release 二进制**，不要用自行编译的版本 |
+| `RealtekBluetoothFirmware.kext` | **1.0.0** | **使用官方 release 二进制**（Nguyen12345tt/RealtekBluetoothFirmware，1.0.0）；旧 1.0.2 构建不再使用 |
 | `BlueToolFixup.kext` | 2.7.3 | 使用与 Tahoe 匹配的版本，保证 `bluetoothd` 接受第三方控制器 |
-| `RealtekBTPatcher.kext` | 同作者仓库 release | BLE HID 事件注入补丁，配合 `-ibtpwrap` |
+| `RealtekBTPatcher.kext` | 1.0.0 | 上游 `RealtekBluetoothFirmware` 自带 BTPatcher + 用户 PR #1 分支；配合 `-rtbtlefix`；旧 `IntelBTPatcher.kext` 已移除 |
 
 > **实测教训：自编译的 `RealtekBluetoothFirmware` 会导致蓝牙 RX 完全失效**——控制器能枚举、能上传固件，但扫描不到任何广播（零广播、零设备），BLE 键盘自然也无法配对。原因与自编译产物中的固件 / config 资源打包或下载后状态处理有关；不要在这上面节省时间，直接用官方 1.0.2 release 二进制。
 
@@ -59,7 +59,7 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 - 两者都试图匹配 Realtek 的同一 PCI 设备（`10EC:C821`）；同时加载会出现重复匹配、抢占 `IOService`、随机哪个驱动先绑定，表现为 Wi-Fi 时好时坏、开机卡住、甚至 kernel panic。
 - `AirPort_RTW88` 面向 RTW88 系列（如 RTL8822CE 等），其设备 ID 表与 RTL8821CE 的 `AirPortRTW` 路径不同；混用没有收益。
-- 只保留 `AirPortRTW.kext` 1.3.1-beta.4-coex（含 `RealtekAirPortRTWFix` 修复）这一套。
+- 只保留 `AirPortRTW.kext` 1.3.1（含 `RealtekAirPortRTWFix` 修复）这一套。
 
 ## 5. 推荐加载顺序
 
@@ -67,8 +67,8 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 ```text
 Lilu.kext
-AirPortRTW.kext                 (1.3.1-beta.4-coex + RealtekAirPortRTWFix 构建)
-RealtekBluetoothFirmware.kext   (1.0.2 官方 release)
+AirPortRTW.kext                 (1.3.1 + RealtekAirPortRTWFix 构建)
+RealtekBluetoothFirmware.kext   (1.0.0 官方 release)
 BlueToolFixup.kext              (2.7.3)
 RealtekBTPatcher.kext
 ```
@@ -83,7 +83,7 @@ RealtekBTPatcher.kext
 # 查看 Wi-Fi 接口与当前连接
 system_profiler SPAirPortDataType
 
-# 确认驱动版本为 1.3.1-beta.4-coex
+# 确认驱动版本为 1.3.1
 ioreg -lw0 -c AirPortRTW | grep DriverBuild
 
 # 查看 PCI 设备是否正确绑定
@@ -100,11 +100,11 @@ ioreg -lw0 | grep -i "10ec,c821" -A 5
 # 蓝牙控制器与已配对设备
 system_profiler SPBluetoothDataType
 
-# RealtekBTPatcher 的注入计数
-ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
+# 确认上游 RealtekBTPatcher 已加载
+kmutil showloaded --list-only | grep RealtekBTPatcher
 ```
 
-- 确认 `IBTPWrapEnabled=Y`、`IBTPInjected>=1`（BLE HID 配对时）。
+- 确认 `RealtekBTPatcher` 已加载；在 `-rtbtlefix` 下实测 BLE HID 配对。
 - BLE 键盘配对后静置 10 分钟，期间保持 Wi-Fi 有流量，观察是否掉线。
 - 蓝牙音频播放时同时跑 Wi-Fi 测速，记录是否出现断续。
 
@@ -131,9 +131,9 @@ ioreg -lw0 | grep -oE '"IBTP[A-Za-z]+" = <[^>]*>'
 
 ## 9. 参考资料
 
-- [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游（1.3.1 Beta 4）。
+- [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游（1.3.1）。
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— Wi-Fi / 蓝牙共存修复。
-- [thegwchr/RealtekBluetoothFirmware](https://github.com/thegwchr/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器（本机使用 1.0.2 官方 release）。
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器与 `RealtekBTPatcher` 上游（本机使用 1.0.0 官方 release + PR #1 的 BTPatcher）。
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) —— BlueToolFixup 上游。
 - [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) —— BLE HID 事件注入补丁。
 - 本仓库 [蓝牙 BLE HID 修复记录](./蓝牙-BLE-HID-修复记录.md) —— 蓝牙侧的事件注入细节。

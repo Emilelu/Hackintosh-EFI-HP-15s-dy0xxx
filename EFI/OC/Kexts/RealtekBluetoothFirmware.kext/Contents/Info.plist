@@ -2,12 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BuildMachineOSBuild</key>
+	<string>22H730</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
 	<string>RealtekBluetoothFirmware</string>
 	<key>CFBundleIdentifier</key>
-	<string>org.thegwchr.RealtekBluetoothFirmware</string>
+	<string>com.realtek.RealtekBluetoothFirmware</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -15,15 +17,35 @@
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.2</string>
+	<string>1.0.0</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>MacOSX</string>
+	</array>
 	<key>CFBundleVersion</key>
-	<string>1.0.2</string>
+	<string>1.0.0</string>
+	<key>DTCompiler</key>
+	<string>com.apple.compilers.llvm.clang.1_0</string>
+	<key>DTPlatformBuild</key>
+	<string></string>
+	<key>DTPlatformName</key>
+	<string>macosx</string>
+	<key>DTPlatformVersion</key>
+	<string>13.3</string>
+	<key>DTSDKBuild</key>
+	<string>22E245</string>
+	<key>DTSDKName</key>
+	<string>macosx13.3</string>
+	<key>DTXcode</key>
+	<string>1431</string>
+	<key>DTXcodeBuild</key>
+	<string>14E300c</string>
 	<key>IOKitPersonalities</key>
 	<dict>
 		<key>RealtekBluetoothFirmware_0489_e085</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -40,7 +62,7 @@
 		<key>RealtekBluetoothFirmware_0489_e08b</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -57,7 +79,7 @@
 		<key>RealtekBluetoothFirmware_0489_e112</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -74,7 +96,7 @@
 		<key>RealtekBluetoothFirmware_0489_e122</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -91,7 +113,7 @@
 		<key>RealtekBluetoothFirmware_0489_e123</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -108,7 +130,7 @@
 		<key>RealtekBluetoothFirmware_0489_e125</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -125,7 +147,7 @@
 		<key>RealtekBluetoothFirmware_0489_e12f</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -142,7 +164,7 @@
 		<key>RealtekBluetoothFirmware_0489_e130</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -159,7 +181,7 @@
 		<key>RealtekBluetoothFirmware_04c5_161f</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -176,7 +198,7 @@
 		<key>RealtekBluetoothFirmware_04c5_165c</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -193,7 +215,7 @@
 		<key>RealtekBluetoothFirmware_04c5_1675</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -210,7 +232,7 @@
 		<key>RealtekBluetoothFirmware_04ca_4005</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -227,7 +249,7 @@
 		<key>RealtekBluetoothFirmware_04ca_4006</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -244,7 +266,7 @@
 		<key>RealtekBluetoothFirmware_04ca_4007</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -261,7 +283,7 @@
 		<key>RealtekBluetoothFirmware_04f2_b49f</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -278,7 +300,7 @@
 		<key>RealtekBluetoothFirmware_0930_021d</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -295,7 +317,7 @@
 		<key>RealtekBluetoothFirmware_0b05_17dc</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -312,7 +334,7 @@
 		<key>RealtekBluetoothFirmware_0b05_185c</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -329,7 +351,7 @@
 		<key>RealtekBluetoothFirmware_0b05_18ef</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -346,7 +368,7 @@
 		<key>RealtekBluetoothFirmware_0b05_190e</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -360,10 +382,95 @@
 			<key>idVendor</key>
 			<integer>2821</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0b05_1bef</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>7151</integer>
+			<key>idVendor</key>
+			<integer>2821</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0b05_1d70</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>7536</integer>
+			<key>idVendor</key>
+			<integer>2821</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_0724</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>1828</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_0821</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>2081</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_1724</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>5924</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_2852</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -380,7 +487,7 @@
 		<key>RealtekBluetoothFirmware_0bda_385a</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -397,7 +504,7 @@
 		<key>RealtekBluetoothFirmware_0bda_4852</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -414,7 +521,7 @@
 		<key>RealtekBluetoothFirmware_0bda_4853</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -428,10 +535,27 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_818b</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>33163</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_8520</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -445,10 +569,44 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_8723</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>34595</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_8761</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>34657</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_8771</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -462,10 +620,27 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_8821</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>34849</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_887b</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -482,7 +657,7 @@
 		<key>RealtekBluetoothFirmware_0bda_8922</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -496,10 +671,27 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_a725</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>42789</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_b009</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -516,7 +708,7 @@
 		<key>RealtekBluetoothFirmware_0bda_b00a</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -530,10 +722,27 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b00b</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>45067</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_b00c</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -547,10 +756,112 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b720</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>46880</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b721</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>46881</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b722</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>46882</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b723</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>46883</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b728</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>46888</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_b82c</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>47148</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_b850</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -567,7 +878,7 @@
 		<key>RealtekBluetoothFirmware_0bda_b85b</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -584,7 +895,7 @@
 		<key>RealtekBluetoothFirmware_0bda_c123</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -598,10 +909,44 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_c820</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>51232</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_c821</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>51233</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_c822</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -615,10 +960,27 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_c82c</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>51244</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0bda_c852</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -632,10 +994,61 @@
 			<key>idVendor</key>
 			<integer>3034</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_0bda_d723</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>55075</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_d922</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>55586</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_0bda_d923</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>55587</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_0cb5_c547</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -652,7 +1065,7 @@
 		<key>RealtekBluetoothFirmware_0cb8_c549</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -669,7 +1082,7 @@
 		<key>RealtekBluetoothFirmware_0cb8_c558</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -686,7 +1099,7 @@
 		<key>RealtekBluetoothFirmware_0cb8_c559</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -700,10 +1113,27 @@
 			<key>idVendor</key>
 			<integer>3256</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_1357_c123</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>49443</integer>
+			<key>idVendor</key>
+			<integer>4951</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_1358_c123</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -720,7 +1150,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3394</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -737,7 +1167,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3410</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -754,7 +1184,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3414</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -771,7 +1201,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3416</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -788,7 +1218,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3458</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -805,7 +1235,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3459</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -822,7 +1252,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3461</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -839,7 +1269,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3462</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -856,7 +1286,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3494</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -873,7 +1303,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3526</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -890,7 +1320,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3529</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -907,7 +1337,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3533</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -924,7 +1354,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3548</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -941,7 +1371,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3549</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -958,7 +1388,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3553</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -975,7 +1405,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3555</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -989,10 +1419,44 @@
 			<key>idVendor</key>
 			<integer>5075</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_13d3_3556</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>13654</integer>
+			<key>idVendor</key>
+			<integer>5075</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_13d3_3558</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>13656</integer>
+			<key>idVendor</key>
+			<integer>5075</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_13d3_3570</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1009,7 +1473,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3571</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1026,7 +1490,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3572</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1043,7 +1507,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3586</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1060,7 +1524,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3587</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1077,7 +1541,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3591</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1094,7 +1558,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3592</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1111,7 +1575,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3600</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1128,7 +1592,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3601</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1145,7 +1609,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3612</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1162,7 +1626,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3616</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1179,7 +1643,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3617</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1196,7 +1660,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3618</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1213,7 +1677,7 @@
 		<key>RealtekBluetoothFirmware_13d3_3619</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1227,10 +1691,27 @@
 			<key>idVendor</key>
 			<integer>5075</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_14b0_047a</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>1146</integer>
+			<key>idVendor</key>
+			<integer>5296</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_2001_332a</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1247,7 +1728,7 @@
 		<key>RealtekBluetoothFirmware_2357_0604</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1261,10 +1742,27 @@
 			<key>idVendor</key>
 			<integer>9047</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_2357_0607</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>1543</integer>
+			<key>idVendor</key>
+			<integer>9047</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_2550_8761</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1281,7 +1779,7 @@
 		<key>RealtekBluetoothFirmware_2b89_6275</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1298,7 +1796,7 @@
 		<key>RealtekBluetoothFirmware_2b89_8761</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1315,7 +1813,7 @@
 		<key>RealtekBluetoothFirmware_2c0a_8761</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1329,10 +1827,44 @@
 			<key>idVendor</key>
 			<integer>11274</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_2c4e_0115</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>277</integer>
+			<key>idVendor</key>
+			<integer>11342</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_2c4e_0128</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>296</integer>
+			<key>idVendor</key>
+			<integer>11342</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_2ff8_3051</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1349,7 +1881,7 @@
 		<key>RealtekBluetoothFirmware_2ff8_b011</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1366,7 +1898,7 @@
 		<key>RealtekBluetoothFirmware_3625_010b</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1380,10 +1912,27 @@
 			<key>idVendor</key>
 			<integer>13861</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_37ad_0600</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>1536</integer>
+			<key>idVendor</key>
+			<integer>14253</integer>
+		</dict>
 		<key>RealtekBluetoothFirmware_6655_8771</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1400,7 +1949,7 @@
 		<key>RealtekBluetoothFirmware_7392_a611</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1417,7 +1966,7 @@
 		<key>RealtekBluetoothFirmware_7392_c611</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1434,7 +1983,7 @@
 		<key>RealtekBluetoothFirmware_7392_e611</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.thegwchr.RealtekBluetoothFirmware</string>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
 			<key>IOClass</key>
 			<string>RealtekBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -1448,9 +1997,53 @@
 			<key>idVendor</key>
 			<integer>29586</integer>
 		</dict>
+		<key>RealtekBluetoothFirmware_Generic_HCI</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>bDeviceClass</key>
+			<integer>224</integer>
+			<key>bDeviceProtocol</key>
+			<integer>1</integer>
+			<key>bDeviceSubClass</key>
+			<integer>1</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
+		<key>RealtekBluetoothFirmware_Generic_IAD</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.realtek.RealtekBluetoothFirmware</string>
+			<key>IOClass</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>RealtekBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>bDeviceClass</key>
+			<integer>239</integer>
+			<key>bDeviceProtocol</key>
+			<integer>1</integer>
+			<key>bDeviceSubClass</key>
+			<integer>2</integer>
+			<key>idVendor</key>
+			<integer>3034</integer>
+		</dict>
 	</dict>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.12</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2026 thegwchr. All rights reserved.</string>
+	<string>Copyright © 2026 Nguyen12345tt. Based on IntelBluetoothFirmware (zxystd, lshbluesky). GPL-3.0.</string>
 	<key>OSBundleLibraries</key>
 	<dict>
 		<key>com.apple.iokit.IOUSBHostFamily</key>
@@ -1463,6 +2056,6 @@
 		<string>16.7</string>
 	</dict>
 	<key>OSBundleRequired</key>
-	<string>Local-Root</string>
+	<string>Root</string>
 </dict>
 </plist>
