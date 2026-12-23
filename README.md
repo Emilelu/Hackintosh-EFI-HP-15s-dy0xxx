@@ -184,7 +184,6 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | 蓝牙固件 | `RealtekBluetoothFirmware.kext` | **1.0.0** 官方 release（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware)） |
 | 蓝牙兼容 | `BlueToolFixup.kext` | 2.7.3（[Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26)，已同步上游 BrcmPatchRAM master） |
 | BLE HID 修复 | `RealtekBTPatcher.kext` | **1.0.0**；上游 `RealtekBluetoothFirmware` 自带 BTPatcher + 用户 [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) 分支构建 |
-| NVMe 兼容 | `PC611Probe.kext` / `PC611ProbeLegacy.kext` | 1.2.9（[Emilelu/PC611Probe](https://github.com/Emilelu/PC611Probe)，Tahoe / Big Sur 按 MinKernel 互斥） |
 | 禁用 MX250 | `SSDT-Disable_GPU_RP05.aml` | 本机 ACPI 定制 |
 
 > 表中未给出的 kext 版本一律以 `EFI/OC/Kexts/*/Contents/Info.plist` 与 `CHANGELOG.md` 为准，不在文档中猜测版本号。

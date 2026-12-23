@@ -184,7 +184,6 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | Bluetooth firmware | `RealtekBluetoothFirmware.kext` | **1.0.0** official release ([Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware)) |
 | Bluetooth compatibility | `BlueToolFixup.kext` | 2.7.3 ([Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26), synced to upstream BrcmPatchRAM master) |
 | BLE HID fix | `RealtekBTPatcher.kext` | **1.0.0**; built from upstream `RealtekBluetoothFirmware` BTPatcher + user [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) branch |
-| NVMe compatibility | `PC611Probe.kext` / `PC611ProbeLegacy.kext` | 1.2.9 ([Emilelu/PC611Probe](https://github.com/Emilelu/PC611Probe); Tahoe / Big Sur selected by MinKernel) |
 | Disable MX250 | `SSDT-Disable_GPU_RP05.aml` | Custom ACPI for this machine |
 
 > For any kext version not listed in the table, always refer to `EFI/OC/Kexts/*/Contents/Info.plist` and `CHANGELOG.md`; do not guess version numbers in the documentation.

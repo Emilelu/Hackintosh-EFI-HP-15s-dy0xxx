@@ -4,13 +4,14 @@ Every third-party kext under `EFI/OC/Kexts` was compared with its upstream repos
 
 ## Updated kexts
 
+Also: the test-only `PC611Probe.kext` / `PC611ProbeLegacy.kext` added by another agent were removed from the live ESP, EFI repo and `Kernel → Add` on 2026-12-23; this machine does not need them.
+
 | Kext | Old | New | Source |
 |:---|:---|:---|:---|
 | `AirPortRTW.kext` | 1.3.1-beta.4-coex | **1.3.1** | [AirPort-RTW v1.3.1](https://github.com/JoMei9019-real/AirPort-RTW/releases/tag/v1.3.1): Beta 5 TX pull/resume fixes and PR #9 coexistence fix |
 | `WhateverGreen.kext` | 1.7.1 | **1.7.2** | Built in Release from upstream master `17a7874` (no 1.7.2 GitHub release yet) |
 | `SimpleHDA.kext` | 1.0.1 | **1.0.4** | [v1.0.4-alpha](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.4-alpha) RELEASE package |
 | `PC711ProbeForce.kext` | 1.8.1 | **1.8.2** | [PC711ProbeForce-1.8.2](https://github.com/hrx114514x/PC711Probe/releases/tag/v1.8.2), keeping the Force variant |
-| `PC611Probe.kext` / `PC611ProbeLegacy.kext` | 1.2.1 | **1.2.9** | [Emilelu/PC611Probe](https://github.com/Emilelu/PC611Probe) `a5261321`; 1.2.9 defers Tahoe MSI-X configuration to the runtime route |
 | `RealtekRTL8111.kext` | 2.4.2 | **3.0.0** (CFBundleVersion 3.0.4) | [RTL8111 v3.0.0](https://github.com/Mieze/RTL8111_driver_for_OS_X/releases/tag/v3.0.0) |
 | `RealtekBluetoothFirmware.kext` | 1.0.2 (old `thegwchr` build) | **1.0.0** | [Nguyen12345tt/RealtekBluetoothFirmware 1.0.0](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/releases/tag/1.0.0) official RELEASE |
 | `IntelBTPatcher.kext` (2.6.2) → `RealtekBTPatcher.kext` | 2.6.2 | **1.0.0** | Upstream `RealtekBluetoothFirmware`'s own BTPatcher plus user PR #1 branch `0813ad9` (BLE HID / cancel fixes) |
@@ -22,8 +23,6 @@ AirPortRTW              e869081abd7bd61326f213a64a313c8e2fd4a33cf282095ac7e37355
 WhateverGreen           01fca1136137bebadc4e064853d4dc2ecf900f24f0e627ad76bbd63741689b3f
 SimpleHDA               9c8a67de53bf56f80c01108ee07f9d1515cfc312b0c45cd64137924a18172b84
 PC711ProbeForce         2cc0b7cb241f981af667bb4c62677f396e171b15773b0783ec9fe6a5f1893e04
-PC611Probe              255829188a837d2bfa0718f77b0a8fb8bb80294238b09254d687bf945223bac6
-PC611ProbeLegacy        7c904b59f6e3afa8e153c662e1f44185cc39b022296484fd3e422d4a4415a3e9
 RealtekBluetoothFirmware ca4cd724c60dfe719c21651651be0ea9b784bf72ec2385bfb19116638d09118c
 RealtekBTPatcher        8c008172e6f436f3493b8f1be1d1b13fb6ecfe91ebde03afa7239ff6a0d65848
 RealtekRTL8111         a9a99d105518bf2e1905321e35c68d127bb0414bca9ec0d40ad50cc43b55ef16
@@ -54,7 +53,6 @@ Not applicable to upstream updating: `USBMap.kext` (machine-specific USB port ma
 ioreg -l -w0 -c RealtekBTPatcher | grep -E 'CFBundleIdentifier|CFBundleVersion'
 ioreg -l -w0 -c RealtekBluetoothFirmware | grep -E 'CFBundleIdentifier|CFBundleVersion'
 ioreg -l -w0 -c AirPortRTW | grep DriverBuild
-kmutil showloaded --list-only | grep -E 'RealtekBTPatcher|RealtekBluetoothFirmware|WhateverGreen|SimpleHDA|RealtekRTL8111|PC611Probe'
 ```
 
 Expected: `RealtekBTPatcher` / `RealtekBluetoothFirmware` are `com.realtek.*` 1.0.0, and `AirPortRTW` `DriverBuild` is `1.3.1`. Treat it as verified only after reboot when ioreg, Bluetooth HID, audio and network checks pass.
