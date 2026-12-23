@@ -166,7 +166,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | `igfxfcms=1` | Forces modeset completion; required for HDMI to light up |
 | `igfxfcmsfbs=0x0100` | Applies forced modeset to FB1 only |
 | `-igfxmpc=600` | Raises WhateverGreen's maximum pixel clock limit. Lilu `checkKernelArgument` ignores `=value`, so 600 has no effect; the effective limit is WhateverGreen's **675 MHz** default |
-| `-rtbtlefix` | Enables upstream `RealtekBTPatcher` Tahoe BLE HID fixes: single-event LE Data Length Change, cancel-complete repair, EDL bit clear |
+| `-rtbtlefix` | Enables upstream `RealtekBTPatcher` Tahoe BLE HID fixes: single-event LE Data Length Change, cancel-complete repair, no DLE bit clear |
 
 > `-igfxmpc` is a switch; Lilu's `checkKernelArgument` ignores `=600`. WhateverGreen raises the limit to its **675,000,000Hz** default. The `-igfxmpc=600` form in this machine's config.plist works, but the number 600 does not take effect; 675MHz also does not make 4K60 usable — see [HDMI document section 8](./docs/en/HDMI-Fix-Notes.md#8-why-4k-is-still-unavailable).
 

@@ -166,7 +166,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | `igfxfcms=1` | 强制完成 modeset，HDMI 点亮必需 |
 | `igfxfcmsfbs=0x0100` | 仅对 FB1 应用强制 modeset |
 | `-igfxmpc=600` | 提高 WhateverGreen 的最大像素时钟限制。Lilu `checkKernelArgument` 忽略 `=value`，600 不生效；生效的是 WhateverGreen 默认的 **675 MHz** |
-| `-rtbtlefix` | 启用上游 `RealtekBTPatcher` 的 Tahoe BLE HID 修复：单事件 LE Data Length Change、cancel-complete 补全、EDL bit 清理 |
+| `-rtbtlefix` | 启用上游 `RealtekBTPatcher` 的 Tahoe BLE HID 修复：单事件 LE Data Length Change、cancel-complete 补全（不清理 DLE bit） |
 
 > `-igfxmpc` 是开关，Lilu 的 `checkKernelArgument` 会忽略 `=600`；WhateverGreen 内部默认将上限设为 **675,000,000Hz**。本机 `config.plist` 里的 `-igfxmpc=600` 可以工作，但 600 这个数值并不生效；675MHz 也不等于 4K60 可用，原因见 [HDMI 文档第 8 节](./docs/HDMI-修复记录.md#8-为什么-4k-仍然不可用)。
 

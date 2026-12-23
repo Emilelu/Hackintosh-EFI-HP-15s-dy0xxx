@@ -23,6 +23,8 @@
 - 蓝牙 kext 加载顺序改为 `Lilu → RealtekBluetoothFirmware → BlueToolFixup → RealtekBTPatcher`，并修正 boot-args 的 `-igfxmpc=600` 说明（Lilu 忽略数值，实际用 WEG 默认 675 MHz）。
 - 文档：新增《Kext上游更新-2026-12-23.md》及英文版；修正 README、WiFi 文档、完整配置清单的版本/参数；旧 BTPatcher 调查文档顶部标注“历史记录”。未重启，所有新 kext 的实际加载仍待验证。
 
+- 2026-12-24：`RealtekBTPatcher.kext` 1.0.0 已按 PR #1 评审 6482302198 的 5 项意见修复并重建（PR 分支 commit `85bc394`；Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`），本机 ESP 与仓库已同步。
+
 ### Removed
 
 - 删除其他 agent 测试时加入的 `PC611Probe.kext`、`PC611ProbeLegacy.kext` 以及 `config.plist` 中对应的 `Kernel → Add` 项（本机不需要）。

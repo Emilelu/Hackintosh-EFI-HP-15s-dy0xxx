@@ -14,7 +14,7 @@ Also: the test-only `PC611Probe.kext` / `PC611ProbeLegacy.kext` added by another
 | `PC711ProbeForce.kext` | 1.8.1 | **1.8.2** | [PC711ProbeForce-1.8.2](https://github.com/hrx114514x/PC711Probe/releases/tag/v1.8.2), keeping the Force variant |
 | `RealtekRTL8111.kext` | 2.4.2 | **3.0.0** (CFBundleVersion 3.0.4) | [RTL8111 v3.0.0](https://github.com/Mieze/RTL8111_driver_for_OS_X/releases/tag/v3.0.0) |
 | `RealtekBluetoothFirmware.kext` | 1.0.2 (old `thegwchr` build) | **1.0.0** | [Nguyen12345tt/RealtekBluetoothFirmware 1.0.0](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/releases/tag/1.0.0) official RELEASE |
-| `IntelBTPatcher.kext` (2.6.2) → `RealtekBTPatcher.kext` | 2.6.2 | **1.0.0** | Upstream `RealtekBluetoothFirmware`'s own BTPatcher plus user PR #1 branch `0813ad9` (BLE HID / cancel fixes) |
+| `IntelBTPatcher.kext` (2.6.2) → `RealtekBTPatcher.kext` | 2.6.2 | **1.0.0** | Upstream `RealtekBluetoothFirmware`'s own BTPatcher plus user PR #1 branch `85bc394` (BLE HID / cancel fixes) |
 
 New Mach-O SHA-256:
 
@@ -24,14 +24,14 @@ WhateverGreen           01fca1136137bebadc4e064853d4dc2ecf900f24f0e627ad76bbd637
 SimpleHDA               9c8a67de53bf56f80c01108ee07f9d1515cfc312b0c45cd64137924a18172b84
 PC711ProbeForce         2cc0b7cb241f981af667bb4c62677f396e171b15773b0783ec9fe6a5f1893e04
 RealtekBluetoothFirmware ca4cd724c60dfe719c21651651be0ea9b784bf72ec2385bfb19116638d09118c
-RealtekBTPatcher        8c008172e6f436f3493b8f1be1d1b13fb6ecfe91ebde03afa7239ff6a0d65848
+RealtekBTPatcher        dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c
 RealtekRTL8111         a9a99d105518bf2e1905321e35c68d127bb0414bca9ec0d40ad50cc43b55ef16
 ```
 
 ## RealtekBTPatcher migration
 
 - Old: `IntelBTPatcher.kext` came from `Emilelu/RealtekBTPatcher` (derived from OpenIntelWireless IntelBTPatcher, v2.6.2). It worked for BLE HID pairing and the toggle-hang fix on this machine but is a duplicate implementation.
-- Now: upstream `Nguyen12345tt/RealtekBluetoothFirmware` includes its own `RealtekBTPatcher` subproject. The user opened [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) (branch `fix/rtl8821ce-tahoe-le-hid`, `0813ad9`) porting the RTL8821CE Tahoe single-event fix.
+- Now: upstream `Nguyen12345tt/RealtekBluetoothFirmware` includes its own `RealtekBTPatcher` subproject. The user opened [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) (branch `fix/rtl8821ce-tahoe-le-hid`, `85bc394`) porting the RTL8821CE Tahoe single-event fix.
 - This machine now uses `RealtekBTPatcher.kext` 1.0.0 built from that PR branch; the old `IntelBTPatcher.kext` was removed from `config.plist` and the ESP. The PR itself remains maintained by the user and was not modified by this change.
 
 ### Config changes
@@ -41,6 +41,10 @@ RealtekRTL8111         a9a99d105518bf2e1905321e35c68d127bb0414bca9ec0d40ad50cc43
 - boot-args: removed old `-ibtpwrap` and `-ibtcompatdbg`; added **`-rtbtlefix`** (single-event LE HID / cancel fix) and **`-rtbtcompatdbg`** (debug log). The old disable argument `-ibtpcompatoff` corresponds to `-rtbtcompatoff`.
 - The new `RealtekBTPatcher` currently publishes only `IdlePolicyMs` in IORegistry; old `IBTP*` counters do not apply. See the upstream [RealtekBluetoothFirmware README](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) and `docs/RTL8821CE-LE-HID-Tahoe.md`.
 
+
+## PR #1 review 6482302198 fixes (2026-12-24)
+
+All five points from Nguyen12345tt's CHANGES_REQUESTED review are fixed in PR branch commit `85bc394` and rebuilt: Interrupt IN completions are always wrapped (remoteReadSCount only gates the 0x3E/0x04 injection inside rewriteHciEvent), completion status checks and bundled AsyncOwnerData leak fix, drop the 0x2003 DLE bit-5 clear, suppress duplicate LE Connection Complete (0x02) after a synthetic cancel-complete, use DBGLOG in resetLeGate and request/length validation plus newAsyncIO cleanup. The new RealtekBTPatcher.kext is synced to the live ESP and repo; rebuilt Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`.
 ## Confirmed already current (upstream HEAD == installed version)
 
 `Lilu 1.7.3`, `AppleALC 1.9.9`, `VirtualSMC 1.3.9` (including SMCBatteryManager / SMCLightSensor / SMCProcessor / SMCSuperIO), `BlueToolFixup 2.7.3`, `NVMeFix 1.1.4`, `RestrictEvents 1.1.7`, `BrightnessKeys 1.0.4`, `VoodooPS2Controller 2.3.8` (with VoodooInput 1.1.7), `VoodooI2C 2.9.1`, `VoodooI2CHID`, `VoodooI2CELAN`, `VoodooGPIO 1.1`, `VoodooI2CServices`.

@@ -23,6 +23,8 @@ This project follows [Semantic Versioning](https://semver.org/); dates use local
 - Bluetooth load order changed to `Lilu → RealtekBluetoothFirmware → BlueToolFixup → RealtekBTPatcher`; corrected the `-igfxmpc=600` note (Lilu ignores the value; WEG uses its 675 MHz default).
 - Docs: added `Kext-Upstream-Update-2026-12-23.md` (and Chinese); updated versions/arguments in README, Wi-Fi docs and the complete checklist; old BTPatcher investigations are marked historical at the top. No reboot has happened, so actual loading of the new kexts remains to be verified.
 
+- 2026-12-24: `RealtekBTPatcher.kext` 1.0.0 rebuilt with all five PR #1 review 6482302198 fixes (PR branch commit `85bc394`; Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`), synced to the live ESP and repo.
+
 ### Removed
 
 - Removed `PC611Probe.kext`, `PC611ProbeLegacy.kext` and their `Kernel → Add` entries, which another agent added only for testing; this machine does not need them.
