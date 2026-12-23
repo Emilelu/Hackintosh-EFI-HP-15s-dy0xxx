@@ -6,7 +6,7 @@
 >
 > OpenCore 1.x（占位；实际版本以发布 EFI 的 `EFI/OC/OpenCore.efi` 为准）｜SMBIOS `MacBookPro15,2`
 
-本仓库记录一台 HP 15s-dy0xxx 在 macOS Tahoe 26.7.3 下的 OpenCore EFI 配置、验证结果与主要修复：**Intel UHD 620 原生 HDMI 输出**、**Realtek RTL8821CE 的 BLE HID 键盘配对**、**上游 RealtekBTPatcher 1.0.0 的蓝牙开关卡住 / bluetoothd 重启循环修复**，以及全部 kext 的上游版本核对。所有结论均来自本机实测；尚未验证的内容会明确标注「待验证」。
+本仓库记录一台 HP 15s-dy0xxx 在 macOS Tahoe 26.7.3 下的 OpenCore EFI 配置、验证结果与主要修复：**Intel UHD 620 原生 HDMI 输出**、**Realtek RTL8821CE 的 BLE HID 键盘配对**、**上游 RealtekBTPatcher 1.0.1 的蓝牙开关卡住 / bluetoothd 重启循环修复**，以及全部 kext 的上游版本核对。所有结论均来自本机实测；尚未验证的内容会明确标注「待验证」。
 
 ## 文档导航
 
@@ -15,7 +15,7 @@
 | [docs/HDMI-修复记录.md](./docs/HDMI-修复记录.md) | 从 VBT 解析到 `con1 busId=1` 的完整 HDMI 修复过程、日志证据与 4K 限制分析 |
 | [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md) | RTL8821CE 的 `LE_READY_WAIT_FOR_LENGTH` 根因；原 `IntelBTPatcher` 2.6.2 事件注入记录（历史稿） |
 | [docs/蓝牙-开关卡住-2026-12-21.md](./docs/蓝牙-开关卡住-2026-12-21.md) | 2026-12-21 原始调查：旧 IntelBTPatcher 2.6.2 的蓝牙开关卡住 / bluetoothd 重启循环日志（历史稿） |
-| [docs/Kext上游更新-2026-12-23.md](./docs/Kext上游更新-2026-12-23.md) | **当前状态**：全部 kext 对照上游与本次更新；IntelBTPatcher→RealtekBTPatcher 1.0.0 迁移、boot-args 与验证清单 |
+| [docs/Kext上游更新-2026-12-23.md](./docs/Kext上游更新-2026-12-23.md) | **当前状态**：全部 kext 对照上游与本次更新；IntelBTPatcher→RealtekBTPatcher 1.0.1 迁移、boot-args 与验证清单 |
 | [docs/WiFi-与蓝牙共存.md](./docs/WiFi-与蓝牙共存.md) | RTL8821CE 二合一卡的 RF 共存、驱动选型与版本禁忌 |
 | [docs/WiFi-300M测速与吞吐修复.md](./docs/WiFi-300M测速与吞吐修复.md) | 1.2.1-coex 的 300M 实测数据（最高 154.28Mbps）；正式版 1.3.1（含 Beta 1–5 与 PR #9），待重启复测 |
 | [docs/疑难问题与修复记录.md](./docs/疑难问题与修复记录.md) | `disable-agdc` 20 分钟开机、flags `0x0008` 黑屏、connector 字节错位、Safari 120Hz 等 |
@@ -64,8 +64,8 @@
 | HDMI 外接 | ✅ | **2560×1440 @ 120Hz**；`con1 busId = 1` 是关键 |
 | HDMI 音频 | ⚠️ 待实听验证 | 成功日志出现 `fEnableAudio=1`，但未做独立扬声器实听记录 |
 | Wi-Fi | ✅ | WPA3-Personal 可用；`AirPortRTW` **1.3.1 正式版**（已含蓝牙共存 PR #9）；300M 复测待重启 |
-| 蓝牙 | ✅ | `RealtekBluetoothFirmware` **1.0.0**（官方 release）+ `BlueToolFixup` 2.7.3 + `RealtekBTPatcher` **1.0.0**（上游 PR #1 分支构建） |
-| BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext`（1.0.0，上游 repo 自带 BTPatcher + PR #1）+ `-rtbtlefix`；配对验证沿用 2.6.2 的等价修复，新构建待重启实测 |
+| 蓝牙 | ✅ | `RealtekBluetoothFirmware` **1.0.1**（上游 main 构建）+ `BlueToolFixup` 2.7.3 + `RealtekBTPatcher` **1.0.1**（上游 main，已含合并的 PR #1） |
+| BLE HID 键盘 | ✅ | `RealtekBTPatcher.kext`（1.0.1，上游 main 已合并 PR #1）+ `-rtbtlefix`；配对验证沿用 2.6.2 的等价修复，新构建待重启实测 |
 | Xbox 手柄（Classic BR/EDR） | ✅ | 无需额外补丁 |
 | 触控板 / 键盘 | ✅ | VoodooI2C / VoodooPS2 |
 | 独立显卡 MX250 | 🚫 已禁用 | `SSDT-Disable_GPU_RP05.aml`，macOS 无可用驱动 |
@@ -181,9 +181,9 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | 触控板 | `VoodooI2C.kext`、`VoodooI2CHID.kext` | 版本待核对 |
 | 键盘 | `VoodooPS2Controller.kext` | 版本待核对 |
 | Wi-Fi | `AirPortRTW.kext` | **1.3.1** 官方 release（2026-12-23；含蓝牙共存 PR #9、Beta 5 TX 修复） |
-| 蓝牙固件 | `RealtekBluetoothFirmware.kext` | **1.0.0** 官方 release（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware)） |
+| 蓝牙固件 | `RealtekBluetoothFirmware.kext` | **1.0.1**（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) 上游 main `6a07c44` 构建；GitHub 最新 release 资产仍为 1.0.0） |
 | 蓝牙兼容 | `BlueToolFixup.kext` | 2.7.3（[Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26)，已同步上游 BrcmPatchRAM master） |
-| BLE HID 修复 | `RealtekBTPatcher.kext` | **1.0.0**；上游 `RealtekBluetoothFirmware` 自带 BTPatcher + 用户 [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) 分支构建 |
+| BLE HID 修复 | `RealtekBTPatcher.kext` | **1.0.1**；上游 `RealtekBluetoothFirmware` main 已合并用户 [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1)（`23ae8e1`） |
 | 禁用 MX250 | `SSDT-Disable_GPU_RP05.aml` | 本机 ACPI 定制 |
 
 > 表中未给出的 kext 版本一律以 `EFI/OC/Kexts/*/Contents/Info.plist` 与 `CHANGELOG.md` 为准，不在文档中猜测版本号。
@@ -204,9 +204,9 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 
 ### 蓝牙
 
-- 固件：`RealtekBluetoothFirmware.kext` **1.0.0**（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) 官方 release 二进制）
+- 固件：`RealtekBluetoothFirmware.kext` **1.0.1**（[Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) 上游 main 构建）
 - 兼容层：`BlueToolFixup.kext` 2.7.3
-- BLE HID 修复：上游仓库自带 `RealtekBTPatcher.kext` **1.0.0**（用户 PR #1 分支构建）+ `-rtbtlefix`；旧 `IntelBTPatcher.kext` 2.6.2 已移除。详见 [Kext 上游更新](./docs/Kext上游更新-2026-12-23.md)
+- BLE HID 修复：上游仓库 `RealtekBTPatcher.kext` **1.0.1**（PR #1 已合并进上游 main）+ `-rtbtlefix`；旧 `IntelBTPatcher.kext` 2.6.2 已移除。详见 [Kext 上游更新](./docs/Kext上游更新-2026-12-23.md)
 - 实测：BLE HID 键盘配对成功；Xbox 手柄（Classic BR/EDR）无需补丁
 
 蓝牙修复的根因、HCI 事件注入字节与安全开关，见 [docs/蓝牙-BLE-HID-修复记录.md](./docs/蓝牙-BLE-HID-修复记录.md)。Wi-Fi 与蓝牙共用 RF / 天线的共存问题、`AirPort_RTW88` 与 `AirPortRTW` 不可同时加载、`RealtekBluetoothFirmware` 必须使用官方 release 等注意事项，见 [docs/WiFi-与蓝牙共存.md](./docs/WiFi-与蓝牙共存.md)。
@@ -294,7 +294,7 @@ hp-efi-repo/
   - [PR #515](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/pull/515) —— 三条 `IOUSBHostIOSource::io` 路径的参考实现。
   - [issue #497](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/497) —— Tahoe 上 BLE 键盘配对失败的相关讨论。
 - [if-lensman/Hackintosh-MacPro7-1-EFI](https://github.com/if-lensman/Hackintosh-MacPro7-1-EFI) —— Tahoe `IOUSBHostIOSource::io` 的 `newIOSourceIOCompletion` / `Rjj` / `Bundled` 三路 hook 与去重思路。
-- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器兼 `RealtekBTPatcher` 上游；本机使用 1.0.0 官方 release + PR #1 的 BTPatcher。
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器兼 `RealtekBTPatcher` 上游；本机使用上游 main 1.0.1 构建（已合并 PR #1）。
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) —— `BlueToolFixup` 上游，使第三方蓝牙控制器可被 `bluetoothd` 接受。
 - [soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix](https://github.com/soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix) —— 证明 `status=4803 isPairing=0` 在成功配对日志中同样会出现，排除误导性线索。
 - [flxxxxddd/SimpleMtkBtFw](https://github.com/flxxxxddd/SimpleMtkBtFw) —— MT7922 的同类修复；其 [PR #3](https://github.com/flxxxxddd/SimpleMtkBtFw/pull/3) 提供 `HCI_LE_Set_Data_Length (0x2022)` 替代方案。

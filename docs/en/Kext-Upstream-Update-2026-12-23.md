@@ -13,8 +13,8 @@ Also: the test-only `PC611Probe.kext` / `PC611ProbeLegacy.kext` added by another
 | `SimpleHDA.kext` | 1.0.1 | **1.0.4** | [v1.0.4-alpha](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.4-alpha) RELEASE package |
 | `PC711ProbeForce.kext` | 1.8.1 | **1.8.2** | [PC711ProbeForce-1.8.2](https://github.com/hrx114514x/PC711Probe/releases/tag/v1.8.2), keeping the Force variant |
 | `RealtekRTL8111.kext` | 2.4.2 | **3.0.0** (CFBundleVersion 3.0.4) | [RTL8111 v3.0.0](https://github.com/Mieze/RTL8111_driver_for_OS_X/releases/tag/v3.0.0) |
-| `RealtekBluetoothFirmware.kext` | 1.0.2 (old `thegwchr` build) | **1.0.0** | [Nguyen12345tt/RealtekBluetoothFirmware 1.0.0](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/releases/tag/1.0.0) official RELEASE |
-| `IntelBTPatcher.kext` (2.6.2) → `RealtekBTPatcher.kext` | 2.6.2 | **1.0.0** | Upstream `RealtekBluetoothFirmware`'s own BTPatcher plus user PR #1 branch `85bc394` (BLE HID / cancel fixes) |
+| `RealtekBluetoothFirmware.kext` | 1.0.2 (old `thegwchr` build) | **1.0.1** | Built from [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) main `6a07c44` (latest GitHub release asset is still 1.0.0) |
+| `IntelBTPatcher.kext` (2.6.2) → `RealtekBTPatcher.kext` | 2.6.2 | **1.0.1** | Built from upstream `RealtekBluetoothFirmware` main `6a07c44` (includes user [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) merged as `23ae8e1`) |
 
 New Mach-O SHA-256:
 
@@ -23,16 +23,16 @@ AirPortRTW              e869081abd7bd61326f213a64a313c8e2fd4a33cf282095ac7e37355
 WhateverGreen           01fca1136137bebadc4e064853d4dc2ecf900f24f0e627ad76bbd63741689b3f
 SimpleHDA               9c8a67de53bf56f80c01108ee07f9d1515cfc312b0c45cd64137924a18172b84
 PC711ProbeForce         2cc0b7cb241f981af667bb4c62677f396e171b15773b0783ec9fe6a5f1893e04
-RealtekBluetoothFirmware ca4cd724c60dfe719c21651651be0ea9b784bf72ec2385bfb19116638d09118c
-RealtekBTPatcher        dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c
+RealtekBluetoothFirmware ff9cdbdeaed3b6daf7ee5295a3dff3db60e2ea74254b510a0481e143bd59d0f1
+RealtekBTPatcher        206ef7861b0260aef458c047cab41a6c9ad08d73a3d919afc7e10b039d8c36b3
 RealtekRTL8111         a9a99d105518bf2e1905321e35c68d127bb0414bca9ec0d40ad50cc43b55ef16
 ```
 
 ## RealtekBTPatcher migration
 
 - Old: `IntelBTPatcher.kext` came from `Emilelu/RealtekBTPatcher` (derived from OpenIntelWireless IntelBTPatcher, v2.6.2). It worked for BLE HID pairing and the toggle-hang fix on this machine but is a duplicate implementation.
-- Now: upstream `Nguyen12345tt/RealtekBluetoothFirmware` includes its own `RealtekBTPatcher` subproject. The user opened [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) (branch `fix/rtl8821ce-tahoe-le-hid`, `85bc394`) porting the RTL8821CE Tahoe single-event fix.
-- This machine now uses `RealtekBTPatcher.kext` 1.0.0 built from that PR branch; the old `IntelBTPatcher.kext` was removed from `config.plist` and the ESP. The PR itself remains maintained by the user and was not modified by this change.
+- Now: upstream `Nguyen12345tt/RealtekBluetoothFirmware` includes its own `RealtekBTPatcher` subproject. The user's [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) (branch `fix/rtl8821ce-tahoe-le-hid`, `85bc394`) was APPROVED and merged into `main` on 2026-12-23 (merge `23ae8e1`); follow-up `508f5e1` credits Emilelu in the README and `6a07c44` bumps to **1.0.1** and polishes RealtekBTPatcher pipe capture.
+- This machine now uses `RealtekBTPatcher.kext` / `RealtekBluetoothFirmware.kext` **1.0.1** built from upstream `main` `6a07c44`; the old `IntelBTPatcher.kext` was removed from `config.plist` and the ESP.
 
 ### Config changes
 
@@ -45,6 +45,10 @@ RealtekRTL8111         a9a99d105518bf2e1905321e35c68d127bb0414bca9ec0d40ad50cc43
 ## PR #1 review 6482302198 fixes (2026-12-24)
 
 All five points from Nguyen12345tt's CHANGES_REQUESTED review are fixed in PR branch commit `85bc394` and rebuilt: Interrupt IN completions are always wrapped (remoteReadSCount only gates the 0x3E/0x04 injection inside rewriteHciEvent), completion status checks and bundled AsyncOwnerData leak fix, drop the 0x2003 DLE bit-5 clear, suppress duplicate LE Connection Complete (0x02) after a synthetic cancel-complete, use DBGLOG in resetLeGate and request/length validation plus newAsyncIO cleanup. The new RealtekBTPatcher.kext is synced to the live ESP and repo; rebuilt Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`.
+## PR #1 merged and upstream 1.0.1 (2026-12-24)
+
+PR #1 was APPROVED by Nguyen12345tt and merged at 2026-12-23T16:19:56Z (merge commit `23ae8e1b7f4451a52538eb9419e0043db8f342da`). Upstream `6a07c44` bumps the version to **1.0.1** and polishes RealtekBTPatcher pipe capture; both kexts were rebuilt from upstream main and synced to the ESP and repo: `RealtekBTPatcher.kext` Mach-O SHA-256 `206ef7861b0260aef458c047cab41a6c9ad08d73a3d919afc7e10b039d8c36b3`, `RealtekBluetoothFirmware.kext` Mach-O SHA-256 `ff9cdbdeaed3b6daf7ee5295a3dff3db60e2ea74254b510a0481e143bd59d0f1`.
+
 ## Confirmed already current (upstream HEAD == installed version)
 
 `Lilu 1.7.3`, `AppleALC 1.9.9`, `VirtualSMC 1.3.9` (including SMCBatteryManager / SMCLightSensor / SMCProcessor / SMCSuperIO), `BlueToolFixup 2.7.3`, `NVMeFix 1.1.4`, `RestrictEvents 1.1.7`, `BrightnessKeys 1.0.4`, `VoodooPS2Controller 2.3.8` (with VoodooInput 1.1.7), `VoodooI2C 2.9.1`, `VoodooI2CHID`, `VoodooI2CELAN`, `VoodooGPIO 1.1`, `VoodooI2CServices`.
@@ -59,4 +63,4 @@ ioreg -l -w0 -c RealtekBluetoothFirmware | grep -E 'CFBundleIdentifier|CFBundleV
 ioreg -l -w0 -c AirPortRTW | grep DriverBuild
 ```
 
-Expected: `RealtekBTPatcher` / `RealtekBluetoothFirmware` are `com.realtek.*` 1.0.0, and `AirPortRTW` `DriverBuild` is `1.3.1`. Treat it as verified only after reboot when ioreg, Bluetooth HID, audio and network checks pass.
+Expected: `RealtekBTPatcher` / `RealtekBluetoothFirmware` are `com.realtek.*` 1.0.1, and `AirPortRTW` `DriverBuild` is `1.3.1`. Treat it as verified only after reboot when ioreg, Bluetooth HID, audio and network checks pass.

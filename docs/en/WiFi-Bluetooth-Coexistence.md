@@ -11,7 +11,7 @@ The RTL8821CE is a **Wi-Fi + Bluetooth combo** chip: Wi-Fi runs over PCIe and Bl
 | Function | Bus | Hardware ID | Driver / Component |
 |:---|:---|:---|:---|
 | Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1 + `RealtekAirPortRTWFix` |
-| Bluetooth | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.0 (official release) + `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
+| Bluetooth | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.1 + `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` 1.0.1 |
 | RF / antenna | — | 2.4GHz / 5GHz shared | Hardware coexistence arbitration; cannot be fully isolated on the driver side |
 
 > Key fact about combo cards: **Wi-Fi and Bluetooth cannot both use the same band at full load at the same time**. The conflict between 2.4GHz Wi-Fi and Bluetooth audio / BLE is the most obvious; 5GHz Wi-Fi is much farther away in frequency from Bluetooth, so the practical impact is much smaller.
@@ -47,11 +47,11 @@ The RTL8821CE is a **Wi-Fi + Bluetooth combo** chip: Wi-Fi runs over PCIe and Bl
 
 | Component | Version | Requirement |
 |:---|:---|:---|
-| `RealtekBluetoothFirmware.kext` | **1.0.0** | **Use the official release binary** (Nguyen12345tt/RealtekBluetoothFirmware 1.0.0); the old 1.0.2 build is no longer used |
+| `RealtekBluetoothFirmware.kext` | **1.0.1** | Built from upstream `Nguyen12345tt/RealtekBluetoothFirmware` main `6a07c44` (version bump after PR #1 merge); the old 1.0.2 build is no longer used |
 | `BlueToolFixup.kext` | 2.7.3 | Use a version that matches Tahoe so that `bluetoothd` accepts third-party controllers |
-| `RealtekBTPatcher.kext` | 1.0.0 | Upstream `RealtekBluetoothFirmware` BTPatcher + user PR #1 branch; use `-rtbtlefix`; old `IntelBTPatcher.kext` removed |
+| `RealtekBTPatcher.kext` | 1.0.1 | Upstream `RealtekBluetoothFirmware` main (user PR #1 merged); use `-rtbtlefix`; old `IntelBTPatcher.kext` removed |
 
-> **Measured lesson: a self-compiled `RealtekBluetoothFirmware` completely breaks Bluetooth RX** — the controller enumerates and can upload firmware, but scans find no advertising at all (zero advertising, zero devices), so a BLE keyboard naturally cannot pair either. The cause is related to firmware / config resource packaging or post-download state handling in the self-compiled artifact; do not waste time on it — use the official 1.0.2 release binary directly.
+> **Measured lesson: a self-compiled `RealtekBluetoothFirmware` completely breaks Bluetooth RX** — the controller enumerates and can upload firmware, but scans find no advertising at all (zero advertising, zero devices), so a BLE keyboard naturally cannot pair either. The cause is related to firmware / config resource packaging or post-download state handling in the self-compiled artifact; do not waste time on it: this machine now uses 1.0.1 built from upstream main (the GitHub release asset is still 1.0.0); back up the EFI before swapping.
 
 ### 4.3 The Two Wi-Fi Kexts That Must Never Be Loaded Together
 
@@ -68,7 +68,7 @@ In `Kernel → Add`, keep the following relative order (the exact `BundlePath` d
 ```text
 Lilu.kext
 AirPortRTW.kext                 (1.3.1 + RealtekAirPortRTWFix build)
-RealtekBluetoothFirmware.kext   (1.0.0 official release)
+RealtekBluetoothFirmware.kext   (1.0.1 built from upstream main)
 BlueToolFixup.kext              (2.7.3)
 RealtekBTPatcher.kext
 ```
@@ -130,7 +130,7 @@ kmutil showloaded --list-only | grep RealtekBTPatcher
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) — upstream of AirPortRTW.
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) — Wi-Fi / Bluetooth coexistence fix.
-- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) — Realtek Bluetooth firmware loader and upstream `RealtekBTPatcher` (this machine uses the 1.0.0 official release + PR #1 BTPatcher).
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) — Realtek Bluetooth firmware loader and upstream `RealtekBTPatcher` (this machine uses 1.0.1 built from upstream main, with PR #1 merged).
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) — upstream of BlueToolFixup.
 - [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) — BLE HID event injection patch.
 - This repository's [Bluetooth BLE HID fix notes](./Bluetooth-BLE-HID-Fix.md) — details of the Bluetooth-side event injection.

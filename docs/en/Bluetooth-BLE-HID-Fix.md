@@ -1,4 +1,4 @@
-> ⚠️ **Historical note (2026-12-21)**: the `IntelBTPatcher.kext` / `RealtekBTPatcher` 2.6.2 references, `IBTP*` counters and `-ibtpwrap` / `-ibtcompatdbg` arguments below describe the pre-migration implementation. Since 2026-12-23 this machine uses the upstream `RealtekBTPatcher.kext` 1.0.0 (`-rtbtlefix` / `-rtbtcompatdbg`). For the current state see [Kext upstream update (2026-12-23)](./Kext-Upstream-Update-2026-12-23.md).
+> ⚠️ **Historical note (2026-12-21)**: the `IntelBTPatcher.kext` / `RealtekBTPatcher` 2.6.2 references, `IBTP*` counters and `-ibtpwrap` / `-ibtcompatdbg` arguments below describe the pre-migration implementation. Since 2026-12-23 this machine uses the upstream `RealtekBTPatcher.kext` (now 1.0.1; `-rtbtlefix` / `-rtbtcompatdbg`). For the current state see [Kext upstream update (2026-12-23)](./Kext-Upstream-Update-2026-12-23.md).
 
 # Bluetooth BLE HID fix notes (RTL8821CE / macOS Tahoe 26.7.3)
 

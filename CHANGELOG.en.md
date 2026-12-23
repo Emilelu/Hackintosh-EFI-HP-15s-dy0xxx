@@ -24,6 +24,7 @@ This project follows [Semantic Versioning](https://semver.org/); dates use local
 - Docs: added `Kext-Upstream-Update-2026-12-23.md` (and Chinese); updated versions/arguments in README, Wi-Fi docs and the complete checklist; old BTPatcher investigations are marked historical at the top. No reboot has happened, so actual loading of the new kexts remains to be verified.
 
 - 2026-12-24: `RealtekBTPatcher.kext` 1.0.0 rebuilt with all five PR #1 review 6482302198 fixes (PR branch commit `85bc394`; Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`), synced to the live ESP and repo.
+- 2026-12-24: PR #1 was approved and merged into upstream `main` (merge commit `23ae8e1`); follow-ups `508f5e1` credit Emilelu in README and `6a07c44` bumps to **1.0.1** and polishes RealtekBTPatcher pipe capture. Rebuilt from `6a07c44` and synced `RealtekBTPatcher.kext` / `RealtekBluetoothFirmware.kext` 1.0.1 (Mach-O SHA-256 `206ef7861b0260aef458c047cab41a6c9ad08d73a3d919afc7e10b039d8c36b3` / `ff9cdbdeaed3b6daf7ee5295a3dff3db60e2ea74254b510a0481e143bd59d0f1`) to the live ESP and repo; GitHub release assets are still 1.0.0.
 
 ### Removed
 

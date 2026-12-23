@@ -183,7 +183,7 @@ Use `cat <file> | wc -c` to determine the size.
 
 **Correct approach**:
 - To see Lilu/WEG debug logs: **Lilu DEBUG build + plugin DEBUG build + `-liludbg` (or `-liludbgall`)**
-- Or: **publish state as IORegistry properties**, independent of build type and log buffer. Since 2026-12-23 the current `RealtekBTPatcher` 1.0.0 publishes `IdlePolicyMs`, readable with `ioreg -l -w0 -c RealtekBTPatcher | grep IdlePolicyMs`; the old IntelBTPatcher `IBTP*` counters no longer apply (history: [Bluetooth BLE HID fix notes](./Bluetooth-BLE-HID-Fix.md)).
+- Or: **publish state as IORegistry properties**, independent of build type and log buffer. Since 2026-12-23 the current `RealtekBTPatcher` 1.0.1 publishes `IdlePolicyMs`, readable with `ioreg -l -w0 -c RealtekBTPatcher | grep IdlePolicyMs`; the old IntelBTPatcher `IBTP*` counters no longer apply (history: [Bluetooth BLE HID fix notes](./Bluetooth-BLE-HID-Fix.md)).
 
 ### F6. WEG DEBUG's `-igfxi2cdbg` Must Not Be Used with `disable-agdc`
 

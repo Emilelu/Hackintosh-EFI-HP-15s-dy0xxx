@@ -24,6 +24,7 @@
 - 文档：新增《Kext上游更新-2026-12-23.md》及英文版；修正 README、WiFi 文档、完整配置清单的版本/参数；旧 BTPatcher 调查文档顶部标注“历史记录”。未重启，所有新 kext 的实际加载仍待验证。
 
 - 2026-12-24：`RealtekBTPatcher.kext` 1.0.0 已按 PR #1 评审 6482302198 的 5 项意见修复并重建（PR 分支 commit `85bc394`；Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`），本机 ESP 与仓库已同步。
+- 2026-12-24：PR #1 已获上游批准并合并进 `main`（merge commit `23ae8e1`）；随后上游 `508f5e1` 在 README 致谢、`6a07c44` 升版 **1.0.1** 并改进 RealtekBTPatcher pipe 捕获。已按 `6a07c44` 重建并同步 `RealtekBTPatcher.kext` / `RealtekBluetoothFirmware.kext` 1.0.1（Mach-O SHA-256 `206ef7861b0260aef458c047cab41a6c9ad08d73a3d919afc7e10b039d8c36b3` / `ff9cdbdeaed3b6daf7ee5295a3dff3db60e2ea74254b510a0481e143bd59d0f1`）到本机 ESP 与仓库；GitHub release 资产仍为 1.0.0。
 
 ### Removed
 

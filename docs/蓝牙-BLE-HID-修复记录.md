@@ -1,4 +1,4 @@
-> ⚠️ **历史记录（2026-12-21）**：本文的 `IntelBTPatcher.kext` / `RealtekBTPatcher` 2.6.2 与 `IBTP*`、`-ibtpwrap`、`-ibtcompatdbg` 是迁移前实现。2026-12-23 起已改用上游 `RealtekBTPatcher.kext` 1.0.0（`-rtbtlefix` / `-rtbtcompatdbg`）。当前状态见 [Kext 上游更新（2026-12-23）](./Kext上游更新-2026-12-23.md)。
+> ⚠️ **历史记录（2026-12-21）**：本文的 `IntelBTPatcher.kext` / `RealtekBTPatcher` 2.6.2 与 `IBTP*`、`-ibtpwrap`、`-ibtcompatdbg` 是迁移前实现。2026-12-23 起已改用上游 `RealtekBTPatcher.kext`（现为 1.0.1；`-rtbtlefix` / `-rtbtcompatdbg`）。当前状态见 [Kext 上游更新（2026-12-23）](./Kext上游更新-2026-12-23.md)。
 
 # 蓝牙 BLE HID 修复记录（RTL8821CE / macOS Tahoe 26.7.3）
 

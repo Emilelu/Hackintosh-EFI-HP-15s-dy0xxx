@@ -193,7 +193,7 @@ For any "boot hang / black screen / garbled screen" problem, the first step is t
 macOS 26 (Tahoe) imposes stricter limits on third-party kext log output; Lilu plugins' `IOLog` / `SYSLOG` often fail to appear in `log show`. Prefer **IORegistry properties** as the observation surface:
 
 ```bash
-# Example: RealtekBTPatcher IORegistry property (upstream 1.0.0 publishes IdlePolicyMs)
+# Example: RealtekBTPatcher IORegistry property (upstream 1.0.1 publishes IdlePolicyMs)
 ioreg -l -w0 -c RealtekBTPatcher | grep IdlePolicyMs
 
 # Example: framebuffer probe options

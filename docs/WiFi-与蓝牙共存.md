@@ -11,7 +11,7 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 | 功能 | 总线 | 硬件 ID | 驱动 / 组件 |
 |:---|:---|:---|:---|
 | Wi-Fi | PCIe | `10EC:C821` / subsystem `103C:831A` | `AirPortRTW.kext` 1.3.1 + `RealtekAirPortRTWFix` |
-| 蓝牙 | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.0（官方 release）+ `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` |
+| 蓝牙 | USB | `0BDA:B00A` | `RealtekBluetoothFirmware.kext` 1.0.1 + `BlueToolFixup.kext` 2.7.3 + `RealtekBTPatcher.kext` 1.0.1 |
 | RF / 天线 | — | 2.4GHz / 5GHz 共用 | 硬件共存仲裁，驱动侧不可完全隔离 |
 
 > 二合一卡的关键事实：**Wi-Fi 与蓝牙不能同时满负荷使用同一频段**。2.4GHz Wi-Fi 与蓝牙音频 / BLE 的冲突最明显；5GHz Wi-Fi 与蓝牙的频段间隔大，实际影响小得多。
@@ -47,11 +47,11 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 
 | 组件 | 版本 | 要求 |
 |:---|:---|:---|
-| `RealtekBluetoothFirmware.kext` | **1.0.0** | **使用官方 release 二进制**（Nguyen12345tt/RealtekBluetoothFirmware，1.0.0）；旧 1.0.2 构建不再使用 |
+| `RealtekBluetoothFirmware.kext` | **1.0.1** | 上游 `Nguyen12345tt/RealtekBluetoothFirmware` main `6a07c44` 构建（PR #1 合并后升版）；旧 1.0.2 构建不再使用 |
 | `BlueToolFixup.kext` | 2.7.3 | 使用与 Tahoe 匹配的版本，保证 `bluetoothd` 接受第三方控制器 |
-| `RealtekBTPatcher.kext` | 1.0.0 | 上游 `RealtekBluetoothFirmware` 自带 BTPatcher + 用户 PR #1 分支；配合 `-rtbtlefix`；旧 `IntelBTPatcher.kext` 已移除 |
+| `RealtekBTPatcher.kext` | 1.0.1 | 上游 `RealtekBluetoothFirmware` main（已合并用户 PR #1）；配合 `-rtbtlefix`；旧 `IntelBTPatcher.kext` 已移除 |
 
-> **实测教训：自编译的 `RealtekBluetoothFirmware` 会导致蓝牙 RX 完全失效**——控制器能枚举、能上传固件，但扫描不到任何广播（零广播、零设备），BLE 键盘自然也无法配对。原因与自编译产物中的固件 / config 资源打包或下载后状态处理有关；不要在这上面节省时间，直接用官方 1.0.2 release 二进制。
+> **实测教训：自编译的 `RealtekBluetoothFirmware` 会导致蓝牙 RX 完全失效**——控制器能枚举、能上传固件，但扫描不到任何广播（零广播、零设备），BLE 键盘自然也无法配对。原因与自编译产物中的固件 / config 资源打包或下载后状态处理有关；不要在这上面节省时间：本机现使用上游 main 构建的 1.0.1（GitHub release 资产仍为 1.0.0）；替换前先备份 EFI。
 
 ### 4.3 绝不能同时加载的两个 Wi-Fi kext
 
@@ -68,7 +68,7 @@ RTL8821CE 是一颗 **Wi-Fi + Bluetooth 二合一** 的 combo 芯片：Wi-Fi 走
 ```text
 Lilu.kext
 AirPortRTW.kext                 (1.3.1 + RealtekAirPortRTWFix 构建)
-RealtekBluetoothFirmware.kext   (1.0.0 官方 release)
+RealtekBluetoothFirmware.kext   (1.0.1 上游 main 构建)
 BlueToolFixup.kext              (2.7.3)
 RealtekBTPatcher.kext
 ```
@@ -133,7 +133,7 @@ kmutil showloaded --list-only | grep RealtekBTPatcher
 
 - [JoMei9019-real/AirPort-RTW](https://github.com/JoMei9019-real/AirPort-RTW) —— AirPortRTW 上游（1.3.1）。
 - [Emilelu/RealtekAirPortRTWFix](https://github.com/Emilelu/RealtekAirPortRTWFix) —— Wi-Fi / 蓝牙共存修复。
-- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器与 `RealtekBTPatcher` 上游（本机使用 1.0.0 官方 release + PR #1 的 BTPatcher）。
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) —— Realtek 蓝牙固件加载器与 `RealtekBTPatcher` 上游（本机使用上游 main 1.0.1 构建，已合并 PR #1）。
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) —— BlueToolFixup 上游。
 - [Emilelu/RealtekBTPatcher](https://github.com/Emilelu/RealtekBTPatcher) —— BLE HID 事件注入补丁。
 - 本仓库 [蓝牙 BLE HID 修复记录](./蓝牙-BLE-HID-修复记录.md) —— 蓝牙侧的事件注入细节。
