@@ -25,6 +25,7 @@
 
 - 2026-12-24：`RealtekBTPatcher.kext` 1.0.0 已按 PR #1 评审 6482302198 的 5 项意见修复并重建（PR 分支 commit `85bc394`；Mach-O SHA-256 `dfd24b24361710d7da2cfd673ae10ecd21d2122717023d4012d2a0dda3e91a6c`），本机 ESP 与仓库已同步。
 - 2026-12-24：PR #1 已获上游批准并合并进 `main`（merge commit `23ae8e1`）；随后上游 `508f5e1` 在 README 致谢、`6a07c44` 升版 **1.0.1** 并改进 RealtekBTPatcher pipe 捕获。已按 `6a07c44` 重建并同步 `RealtekBTPatcher.kext` / `RealtekBluetoothFirmware.kext` 1.0.1（Mach-O SHA-256 `206ef7861b0260aef458c047cab41a6c9ad08d73a3d919afc7e10b039d8c36b3` / `ff9cdbdeaed3b6daf7ee5295a3dff3db60e2ea74254b510a0481e143bd59d0f1`）到本机 ESP 与仓库；GitHub release 资产仍为 1.0.0。
+- 2026-12-25：修复 1.0.1 在 RTL8821CE 上的 BLE HID 回归（[PR #2](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/2)）：`newHostDeviceRequest` 的 descriptor 路径在 hook 入口 `length` 仍为 0，评审新增的 `length >= sizeof(HciCommandHdr)` 门控导致 HCI 命令不被解析、`0x2016` 未置位、未注入 `LE Data Length Change`，键盘卡在 `LE_READY_WAIT_FOR_LENGTH` 后以 reason 722 断开。改为按 descriptor 实际读取的 `readLen` 校验；重启实测键盘连接成功且 `bluetoothd` 记录 `Data Length Changed`。`RealtekBTPatcher.kext` 重建后 Mach-O SHA-256 为 `e48413f76103854a2443658381c467915928139ea40a1355fe2c41014bb7363e`，已同步本机 ESP 与仓库；上游 PR #2 待合并。
 
 ### Removed
 

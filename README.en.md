@@ -64,8 +64,8 @@ This repository documents the OpenCore EFI configuration, verification results, 
 | HDMI output | ✅ | **2560×1440 @ 120Hz**; `con1 busId = 1` is the key |
 | HDMI audio | ⚠️ To be verified by listening | Successful log shows `fEnableAudio=1`, but no independent speaker listening test has been recorded |
 | Wi-Fi | ✅ | WPA3-Personal works; `AirPortRTW` **1.3.1** official release (includes coexistence PR #9); 300M re-test pending reboot |
-| Bluetooth | ✅ | `RealtekBluetoothFirmware` **1.0.1** (built from upstream main) + `BlueToolFixup` 2.7.3 + `RealtekBTPatcher` **1.0.1** (upstream main with merged PR #1) |
-| BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` (1.0.1, upstream main with merged PR #1) + `-rtbtlefix`; pairing verification is from the equivalent 2.6.2 fork fix, new build still needs a reboot test |
+| Bluetooth | ✅ | `RealtekBluetoothFirmware` **1.0.1** (built from upstream main) + `BlueToolFixup` 2.7.3 + `RealtekBTPatcher` **1.0.1** (upstream main + PR #2 regression fix) |
+| BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` (1.0.1, upstream main + PR #2 regression fix) + `-rtbtlefix`; reboot-tested on this machine (keyboard connected; `bluetoothd` logs `Data Length Changed`) |
 | Xbox controller (Classic BR/EDR) | ✅ | No additional patch required |
 | Trackpad / keyboard | ✅ | VoodooI2C / VoodooPS2 |
 | Discrete GPU MX250 | 🚫 Disabled | `SSDT-Disable_GPU_RP05.aml`; no usable driver in macOS |
@@ -183,7 +183,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | Wi-Fi | `AirPortRTW.kext` | **1.3.1** official release (2026-12-23; includes coexistence PR #9 and Beta 5 TX fixes) |
 | Bluetooth firmware | `RealtekBluetoothFirmware.kext` | **1.0.1** (built from [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) main `6a07c44`; latest GitHub release asset is still 1.0.0) |
 | Bluetooth compatibility | `BlueToolFixup.kext` | 2.7.3 ([Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26), synced to upstream BrcmPatchRAM master) |
-| BLE HID fix | `RealtekBTPatcher.kext` | **1.0.1**; upstream `RealtekBluetoothFirmware` main with user [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) merged (`23ae8e1`) |
+| BLE HID fix | `RealtekBTPatcher.kext` | **1.0.1**; upstream `RealtekBluetoothFirmware` main (with [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) merged) + [PR #2](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/2) regression fix (`707c462`) |
 | Disable MX250 | `SSDT-Disable_GPU_RP05.aml` | Custom ACPI for this machine |
 
 > For any kext version not listed in the table, always refer to `EFI/OC/Kexts/*/Contents/Info.plist` and `CHANGELOG.md`; do not guess version numbers in the documentation.
@@ -206,7 +206,7 @@ For the full VBT extraction, 5-byte header / `child_dev_size=38` parsing, triple
 
 - Firmware: `RealtekBluetoothFirmware.kext` **1.0.1** (built from [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) upstream main)
 - Compatibility layer: `BlueToolFixup.kext` 2.7.3
-- BLE HID fix: upstream `RealtekBTPatcher.kext` **1.0.1** (upstream main with PR #1 merged) + `-rtbtlefix`; old `IntelBTPatcher.kext` 2.6.2 removed. See [Kext upstream update](./docs/en/Kext-Upstream-Update-2026-12-23.md)
+- BLE HID fix: upstream `RealtekBTPatcher.kext` **1.0.1** (upstream main with PR #1 merged, plus PR #2 1.0.1 HCI length-gate fix `707c462`) + `-rtbtlefix`; old `IntelBTPatcher.kext` 2.6.2 removed. See [Kext upstream update](./docs/en/Kext-Upstream-Update-2026-12-23.md)
 - Verified: BLE HID keyboard pairing succeeds; Xbox controller (Classic BR/EDR) needs no patch
 
 For the Bluetooth fix root cause, HCI event injection bytes, and safety switch, see [docs/en/Bluetooth-BLE-HID-Fix.md](./docs/en/Bluetooth-BLE-HID-Fix.md). For the shared RF / antenna coexistence issues between Wi-Fi and Bluetooth, the incompatibility of `AirPort_RTW88` with `AirPortRTW`, and the requirement to use the official `RealtekBluetoothFirmware` release, see [docs/en/WiFi-Bluetooth-Coexistence.md](./docs/en/WiFi-Bluetooth-Coexistence.md).
@@ -294,7 +294,7 @@ The HDMI connector mapping, Bluetooth HID event injection, and Wi-Fi coexistence
   - [PR #515](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/pull/515) — reference implementation for the three `IOUSBHostIOSource::io` paths.
   - [issue #497](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/497) — related discussion of BLE keyboard pairing failures on Tahoe.
 - [if-lensman/Hackintosh-MacPro7-1-EFI](https://github.com/if-lensman/Hackintosh-MacPro7-1-EFI) — the `newIOSourceIOCompletion` / `Rjj` / `Bundled` three-path hooks and deduplication approach for Tahoe `IOUSBHostIOSource::io`.
-- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) — Realtek Bluetooth firmware loader and upstream `RealtekBTPatcher`; this machine uses upstream main 1.0.1 (with PR #1 merged).
+- [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) — Realtek Bluetooth firmware loader and upstream `RealtekBTPatcher`; this machine uses upstream main 1.0.1 (with PR #1 merged); BTPatcher also carries the PR #2 fix.
 - [acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) — upstream of `BlueToolFixup`, which makes third-party Bluetooth controllers acceptable to `bluetoothd`.
 - [soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix](https://github.com/soyeoning94/hackintosh-logitech-k251-bluetooth-pairing-fix) — demonstrates that `status=4803 isPairing=0` also appears in successful pairing logs, ruling out a misleading lead.
 - [flxxxxddd/SimpleMtkBtFw](https://github.com/flxxxxddd/SimpleMtkBtFw) — a similar fix for the MT7922; its [PR #3](https://github.com/flxxxxddd/SimpleMtkBtFw/pull/3) provides an `HCI_LE_Set_Data_Length (0x2022)` alternative.
