@@ -65,7 +65,7 @@ This repository documents the OpenCore EFI configuration, verification results, 
 | HDMI audio | ⚠️ To be verified by listening | Successful log shows `fEnableAudio=1`, but no independent speaker listening test has been recorded |
 | Wi-Fi | ✅ | WPA3-Personal works; `AirPortRTW` **1.3.1** official release (includes coexistence PR #9); 300M re-test pending reboot |
 | Bluetooth | ✅ | `RealtekBluetoothFirmware` **1.0.1** (built from upstream main) + `BlueToolFixup` 2.7.3 + `RealtekBTPatcher` **1.0.1** (upstream main + PR #2 regression fix) |
-| BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` (1.0.1, upstream main + PR #2 regression fix) + `-rtbtlefix`; reboot-tested on this machine (keyboard connected; `bluetoothd` logs `Data Length Changed`) |
+| BLE HID keyboard | ✅ | `RealtekBTPatcher.kext` (1.0.1, upstream main + PR #2 regression fix) + `-rtbtlefix`; reboot-tested on this machine (keyboard connected; `bluetoothd` logs `Data Length Changed`; manual disconnect auto-reconnect cancel produced no restart loop) |
 | Xbox controller (Classic BR/EDR) | ✅ | No additional patch required |
 | Trackpad / keyboard | ✅ | VoodooI2C / VoodooPS2 |
 | Discrete GPU MX250 | 🚫 Disabled | `SSDT-Disable_GPU_RP05.aml`; no usable driver in macOS |
@@ -183,7 +183,7 @@ debug=0x100 keepsyms=1 -v -amfipassbeta -igfxblr -vi2c-force-polling -btlfxa2dpc
 | Wi-Fi | `AirPortRTW.kext` | **1.3.1** official release (2026-12-23; includes coexistence PR #9 and Beta 5 TX fixes) |
 | Bluetooth firmware | `RealtekBluetoothFirmware.kext` | **1.0.1** (built from [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) main `6a07c44`; latest GitHub release asset is still 1.0.0) |
 | Bluetooth compatibility | `BlueToolFixup.kext` | 2.7.3 ([Emilelu/BlueToolFixup-Fix26](https://github.com/Emilelu/BlueToolFixup-Fix26), synced to upstream BrcmPatchRAM master) |
-| BLE HID fix | `RealtekBTPatcher.kext` | **1.0.1**; upstream `RealtekBluetoothFirmware` main (with [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) merged) + [PR #2](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/2) regression fix (`707c462`) |
+| BLE HID fix | `RealtekBTPatcher.kext` | **1.0.1**; upstream `RealtekBluetoothFirmware` main (with [PR #1](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/1) merged) + [PR #2](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware/pull/2) regression fixes (`707c462`, `1d9c3c8`) |
 | Disable MX250 | `SSDT-Disable_GPU_RP05.aml` | Custom ACPI for this machine |
 
 > For any kext version not listed in the table, always refer to `EFI/OC/Kexts/*/Contents/Info.plist` and `CHANGELOG.md`; do not guess version numbers in the documentation.
@@ -206,7 +206,7 @@ For the full VBT extraction, 5-byte header / `child_dev_size=38` parsing, triple
 
 - Firmware: `RealtekBluetoothFirmware.kext` **1.0.1** (built from [Nguyen12345tt/RealtekBluetoothFirmware](https://github.com/Nguyen12345tt/RealtekBluetoothFirmware) upstream main)
 - Compatibility layer: `BlueToolFixup.kext` 2.7.3
-- BLE HID fix: upstream `RealtekBTPatcher.kext` **1.0.1** (upstream main with PR #1 merged, plus PR #2 1.0.1 HCI length-gate fix `707c462`) + `-rtbtlefix`; old `IntelBTPatcher.kext` 2.6.2 removed. See [Kext upstream update](./docs/en/Kext-Upstream-Update-2026-12-23.md)
+- BLE HID fix: upstream `RealtekBTPatcher.kext` **1.0.1** (upstream main with PR #1 merged, plus PR #2 HCI length-gate and cancel-complete race fixes `707c462`, `1d9c3c8`) + `-rtbtlefix`; old `IntelBTPatcher.kext` 2.6.2 removed. See [Kext upstream update](./docs/en/Kext-Upstream-Update-2026-12-23.md)
 - Verified: BLE HID keyboard pairing succeeds; Xbox controller (Classic BR/EDR) needs no patch
 
 For the Bluetooth fix root cause, HCI event injection bytes, and safety switch, see [docs/en/Bluetooth-BLE-HID-Fix.md](./docs/en/Bluetooth-BLE-HID-Fix.md). For the shared RF / antenna coexistence issues between Wi-Fi and Bluetooth, the incompatibility of `AirPort_RTW88` with `AirPortRTW`, and the requirement to use the official `RealtekBluetoothFirmware` release, see [docs/en/WiFi-Bluetooth-Coexistence.md](./docs/en/WiFi-Bluetooth-Coexistence.md).
